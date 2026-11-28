@@ -23,17 +23,23 @@ O script `scripts/editar_exemplo_tripe.py` é a edição aprovada completa: **co
 
 ## O que ela APROVOU
 
-- **Gancho:** título pequeno, 2 linhas no topo (y≈330), Montserrat Black Itálico 68 —
-  linha 1 branca, linha 2 com palavras-chave em **rosa** (`&HB45CFF&`) e **amarelo** (`&H3DD9FF&`) + ✦.
-  Entra **digitado letra por letra** (~45 ms/letra), **sem som de teclado**, letras não digitadas invisíveis (texto não pula).
+- **Gancho (atualizado no vídeo do Botafogo):** NÃO repetir o título digitado rosa/amarelo — ela cansou dele.
+  Seguir as referências do guia dela: texto pequeno em caixa alta espaçada (Poppins 40) + **palavra grande em
+  serifada itálica** (Playfair Display SemiBold Italic 132, em `fonts/`) + texto pequeno embaixo, no topo
+  (ex.: "ARRUME-SE COMIGO / *flamenguista* / no jogo do Botafogo"). Variar de vídeo pra vídeo dentro desse estilo
+  (ou o empilhado "DESAFIO / formato / CRIATIVO"). Ler o doc "Meu guia de edição de vídeo" antes.
 - **Legenda da fala (ela ama):** Poppins SemiBold 68, branca com contorno, 2–3 palavras por vez, centro-baixo (MarginV 620).
   **Dinâmica:** cada bloco entra com pulinho (85%→100%) e a **palavra falada fica amarela e 8% maior**.
   Termina dentro da própria cena.
-- **Rótulos soltos no meio (ela gosta):** Caveat 104 creme, levemente inclinados, curtos e com personalidade:
+- ~~Rótulos soltos no meio~~ — **no Botafogo ela ODIOU** ("cachinhos... (4x)", "à vontade!", "[ blush ]"):
+  não colocar rótulos/textos soltos por cima, a não ser que ela peça. Antes eram: Caveat 104 creme, levemente inclinados, curtos e com personalidade:
   "com IA?!", "tem na vitrine!", "joinha!", "ué?", "ligando", "montando... (4x)".
   Informação técnica em Poppins com colchetes rosa: "[ sensor de rastreamento ]".
 - **Cortes secos + zoom alternado** (1.0 ↔ 1.10–1.20 a cada corte). Tela renova a cada 1–2 s.
-- **Partes longas de ação (montar algo):** acelerar 4x.
+- **Partes longas de ação (trocar de roupa, fazer cacho, montar algo):** NÃO acelerar. Fazer **cortes rápidos**
+  (3–4 trechos de ~0,5 s mostrando o progresso).
+- **Cortar colado na fala:** começar quando ela começa a falar e cortar assim que termina (sem sobra no início
+  nem congelar no fim, se não houver motivo). Partes sem fala ficam de fora (só os cortes rápidos de ação).
 - **Cor:** levemente mais quente e saturada (`eq=contrast=1.06:saturation=1.14`, colorbalance quente).
 - **Quando algo dá errado** ("por que ele não tá me seguindo?"): cena em **preto e branco** + rótulo "ué?".
 - **Fechamento:** congelar no sorriso dela (no meio do quadro!), frase de fechamento no topo com
@@ -61,6 +67,9 @@ Cada som precisa de um motivo na tela, no quadro exato. Um som por vez.
 - Repetir "tem na minha vitrine" no final / cartão "Gostou? / me segue".
 - Congelar o final num quadro vazio (sem ela).
 - Legenda inventada quando a transcrição não tem certeza.
+- Rótulos/legendinhas soltas em cima ("cachinhos... (4x)", "trocando... (4x)", "[ blush ]").
+- Partes aceleradas 4x.
+- O mesmo gancho digitado rosa/amarelo em todo vídeo.
 
 ## Sons dela
 
