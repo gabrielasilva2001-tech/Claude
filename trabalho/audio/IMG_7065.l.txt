@@ -1,0 +1,6 @@
+[  1.26-  6.20]  Os colares, anéis, fazer um negócio aqui no olho.  (nsp=0.01 lp=-0.46)
+[  9.42- 10.14]  Deixa eu fechar esse pé aqui.  (nsp=0.01 lp=-0.46)
+[ 11.22- 13.72]  E no pé, fiz meu pandinha mesmo.  (nsp=0.01 lp=-0.46)
+[ 15.88- 16.90]  Só isso.  (nsp=0.01 lp=-0.46)
+[ 22.22- 23.04]  Gostastes?  (nsp=0.01 lp=-0.46)
+[ 27.42- 30.22]  Eu, sinceramente, acho que eu combino mais com preto e branco mesmo.  (nsp=0.07 lp=-0.17)

@@ -1,0 +1,7 @@
+# mídia pesada (brutos ficam no Dropbox; o resto é regerado pelo script)
+brutos/
+proxy/
+render/
+folhas/
+q/
+audio/*.wav
