@@ -5,7 +5,7 @@ description: Edita de verdade os vídeos brutos dela para TikTok/Reels (rotina, 
 
 # Edição TikTok/Reels — estilo dela
 
-Estilo construído e aprovado no vídeo "tripé com inteligência artificial" (versão 11, postada).
+Estilo construído e aprovado no vídeo "tripé com inteligência artificial" (versão 11 postada; v13 com título e kit de sons novos).
 O script `scripts/editar_exemplo_tripe.py` é a edição aprovada completa: **copie e adapte**, não comece do zero.
 
 ## Fluxo
@@ -23,9 +23,12 @@ O script `scripts/editar_exemplo_tripe.py` é a edição aprovada completa: **co
 
 ## O que ela APROVOU
 
-- **Gancho:** título pequeno, 2 linhas no topo (y≈330), Montserrat Black Itálico 68 —
-  linha 1 branca, linha 2 com palavras-chave em **rosa** (`&HB45CFF&`) e **amarelo** (`&H3DD9FF&`) + ✦.
-  Entra **digitado letra por letra** (~45 ms/letra), **sem som de teclado**, letras não digitadas invisíveis (texto não pula).
+- **Gancho (título de abertura) — aprovado na v13:** estilo "capa de Pinterest" que ela trouxe de referência:
+  minúsculas grossas e arredondadas, linhas encostadas, cores pastel. 3 linhas no topo:
+  `um tripé com` (Poppins Black 130, branco) / `inteligência` (Poppins Black 158, **rosa pastel** `&HE6B8F7&`) /
+  `artificial` (Playfair Display SemiBold Itálico 110, **amarelo manteiga** `&H8CECF2&`, inclinado -6°, deslocado à direita, como assinatura).
+  Entrada suave: cada linha sobe 30 px crescendo 92→100% com fade (0,15 s / 0,45 s / 0,80 s), sai com fade em 3,6 s. **Sem som.**
+  Rejeitados: título digitado letra por letra em Montserrat itálico, caixinhas estilo TikTok, marca-texto, manuscrito + palavras pulando.
 - **Legenda da fala (ela ama):** Poppins SemiBold 68, branca com contorno, 2–3 palavras por vez, centro-baixo (MarginV 620).
   **Dinâmica:** cada bloco entra com pulinho (85%→100%) e a **palavra falada fica amarela e 8% maior**.
   Termina dentro da própria cena.
@@ -45,17 +48,21 @@ O script `scripts/editar_exemplo_tripe.py` é a edição aprovada completa: **co
 ## Som: SEMPRE segue a imagem (regra mais importante)
 
 Cada som precisa de um motivo na tela, no quadro exato. Um som por vez.
-- Gesto (joinha) → **plim** no quadro em que o gesto aparece.
-- Rótulo que merece destaque → plim/bling curto e baixo (não em todos os textos).
-- Parte acelerada → **o próprio áudio acelerado** (asetrate 2x + atempo 2 = 4x, uma oitava acima), só durante a aceleração.
-- Fechamento → plim na palavra-chave.
-- "plim" e "bling" atuais são sintetizados no script (sinos com eco); ela aprovou o plim.
+Kit aprovado na v12 (regras tiradas dos tutoriais de SFX que ela mandou), em `sons/kit/`:
+- **clique** (remotion `mouse-click`) → quando algo aparece/liga (ex.: "ligando").
+- **obturador** (remotion `shutter-modern`) → corte rápido / transição de cena.
+- **UI** (uisfx tema `studio`, `notification`) → animação/informação técnica ("[ sensor de rastreamento ]").
+- **whoosh** (remotion `whoosh`) → zoom in/out forte entre cortes.
+- **riser** (sintetizado) → tensão antes de algo importante; **hit** (sintetizado) logo depois da revelação ("ELE TÁ ME SEGUINDO").
+- **deu errado** (remotion `record-scratch`, baixo) → início da cena preto e branco.
+- **plim/bling** (sinos sintetizados no script) → joinha, rótulo de destaque, palavra-chave do fechamento.
+- Parte acelerada → **o próprio áudio acelerado** (asetrate 2x + atempo 2 = 4x), só durante a aceleração.
 
 ## O que ela NÃO quer (não repetir)
 
 - O primeiro áudio que ela mandou (a gravação de "passando/whoosh" do CapCut) — **nunca usar**.
 - "Pop" em todo texto que entra.
-- Som de teclado sintetizado.
+- **Som de teclado/digitação** (sintetizado ou do uisfx `typing`) — ela achou péssimo nas duas tentativas.
 - Som solto sem nada acontecendo na tela; som longo (tipo música inteira) em transição.
 - Título grande ocupando a tela.
 - Repetir "tem na minha vitrine" no final / cartão "Gostou? / me segue".
@@ -71,7 +78,10 @@ barulho de acelerada na parte acelerada.
 
 ## Ambiente
 
-- Fontes em `fonts/` (Montserrat, Caveat, Poppins — licença OFL); o script aponta para essa pasta.
+- Fontes em `fonts/` (Montserrat, Caveat, Poppins SemiBold/Black, Playfair Display Itálico — licença OFL; nomes de família no ASS: "Poppins Black", "Playfair Display SemiBold"); o script aponta para essa pasta.
 - Rede: Dropbox entrega arquivos por servidores com nome aleatório; Whisper baixa modelo de
   `openaipublic.azureedge.net`; instalar `openai-whisper` pelo PyPI (o servidor do PyTorch pode estar bloqueado).
 - Renders longos: rodar em segundo plano (o processo pode reiniciar) e mandar o vídeo só depois de conferir quadros.
+- Kit de sons em `sons/kit/` (o script lê de `EDIT_WORK/sons/kit`; copiar para lá). Origem: uisfx (npm, CC0),
+  remotion.media (`https://remotion.media/<nome>.wav`, licença por som não confirmada — conferir antes de uso comercial),
+  riser/hit sintetizados com ffmpeg `aevalsrc`.

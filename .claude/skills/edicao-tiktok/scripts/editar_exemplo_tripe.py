@@ -1,20 +1,15 @@
-"""Edição de referência APROVADA: unboxing do tripé com IA (versão 11, postada).
-Use como modelo para os próximos vídeos: troque SEGS, FIX, overlays e sfx.
-Gera: cortes (zoom/velocidade), legendas ASS dinâmicas, títulos/rótulos, sons e render 1080x1920.
-
-Pastas esperadas dentro de WORK (variável de ambiente EDIT_WORK):
-  proxy/<nome>.mp4   cópias 1080x1920 dos brutos
-  audio/<nome>.m.json transcrição com palavras (scripts/transcrever.py, modelo medium)
-  render/            saída
+"""Edição do unboxing do tripé — v1.
+Gera: segmentos cortados (com zoom/velocidade), legendas ASS (falas + títulos + rótulos),
+efeitos sonoros sintetizados e o render final 1080x1920.
 """
 import json, subprocess, os
 
 S = os.environ.get("EDIT_WORK", os.getcwd())
+FONTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "fonts")  # Montserrat, Caveat, Poppins, Playfair (OFL)
 PROXY = f"{S}/proxy"
 OUT = f"{S}/render"
 os.makedirs(OUT, exist_ok=True)
 W, H = 1080, 1920
-FONTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "fonts")  # Montserrat, Caveat, Poppins (OFL)
 
 # (arquivo, início, fim, velocidade, zoom, mudo)
 SEGS = [
@@ -140,6 +135,9 @@ Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour,
 Style: Cap,Poppins SemiBold,68,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,4,2,2,80,80,620,1
 Style: Title,Montserrat Thin Black,68,&H00FFFFFF,&H00FFFFFF,&H00000000,&H78000000,0,-1,0,0,100,100,-2,0,1,0,6,5,60,60,0,1
 Style: Label,Caveat,104,&H00C8F4FF,&H00FFFFFF,&H00000000,&H78000000,-1,0,0,0,100,100,0,0,1,0,5,5,60,60,0,1
+Style: Round,Poppins Black,138,&H00FFFFFF,&H00FFFFFF,&H00000000,&H90000000,0,0,0,0,100,100,-7,0,1,0,4,5,30,30,0,1
+Style: RoundPink,Poppins Black,190,&H00E6B8F7,&H00FFFFFF,&H00000000,&H90000000,0,0,0,0,100,100,-9,0,1,0,4,5,30,30,0,1
+Style: Serif,Playfair Display SemiBold,96,&H00FFFFFF,&H00FFFFFF,&H00000000,&H90000000,0,-1,0,0,100,100,0,0,1,0,4,5,30,30,0,1
 Style: Info,Poppins SemiBold,56,&H00FFFFFF,&H00FFFFFF,&H00000000,&H78000000,0,0,0,0,100,100,0,0,1,0,4,5,60,60,0,1
 
 [Events]
@@ -159,22 +157,15 @@ for a, b, ch in caps:
 for a, b, st, x, y, txt in overlays:
     pos = "" if "\\move" in txt else f"{{\\pos({x},{y})}}"
     ass += f"Dialogue: 1,{ts(a)},{ts(b)},{st},,0,0,0,,{pos}{txt}\n"
-TYPE_START, TYPE_STEP, TYPE_END = 0.20, 0.045, 3.6
-parts = [("&HFFFFFF&", "Comprei um tripé com"), ("&HFFFFFF&", "\n"), ("&HB45CFF&", "INTELIGÊNCIA "), ("&H3DD9FF&", "ARTIFICIAL ✦")]
-chars = [(c, ch) for c, txt in parts for ch in txt]
-typed = [i for i, (c, ch) in enumerate(chars) if ch not in " \n"]
-key_times = []
-for k, n in enumerate(typed):
-    a = TYPE_START + k * TYPE_STEP
-    b = TYPE_START + (k + 1) * TYPE_STEP if k + 1 < len(typed) else TYPE_END
-    key_times.append(a)
-    body = ""
-    for i, (c, ch) in enumerate(chars):
-        vis = i <= n
-        tok = r"\N" if ch == "\n" else ch
-        body += ("{\\c%s\\alpha&H00&}" % c if vis else "{\\alpha&HFF&}") + tok
-    fade = r"{\fad(0,200)}" if k + 1 == len(typed) else ""
-    ass += f"Dialogue: 1,{ts(a)},{ts(b)},Title,,0,0,0,,{{\\pos(540,330)}}{fade}{body}\n"
+# ---- título (opção 3 aprovada): minúsculas grossas brancas + "inteligência" rosa pastel + "artificial" serifa amarela ----
+T_END = 3.6
+def soft(x, y, extra=""):  # entra subindo de leve, crescendo 92%->100%, sai com fade
+    return r"{\move(%d,%d,%d,%d,0,260)\fscx92\fscy92\fad(220,200)\t(0,260,\fscx100\fscy100)%s}" % (x, y + 30, x, y, extra)
+for t0, st, x, y, extra, txt in [
+        (0.15, "Round", 540, 270, r"\fs130", "um tripé com"),
+        (0.45, "RoundPink", 540, 390, r"\fs158", "inteligência"),
+        (0.80, "Serif", 700, 500, r"\fs110\frz-6\c&H8CECF2&", "artificial")]:
+    ass += f"Dialogue: 1,{ts(t0)},{ts(T_END)},{st},,0,0,0,,{soft(x, y, extra)}{txt}\n"
 open(f"{OUT}/legendas.ass", "w").write(ass)
 
 # ---------- efeitos sonoros sintetizados ----------
@@ -200,6 +191,16 @@ sfx = [("bling", seg_start(2) + 2.75, 0.0, 0.5, "out"),                 # "tem n
        ("plim", seg_start(6) + 0.3, 0.0, 0.3, "out"),                    # "[ sensor de rastreamento ]"
        ("plim", seg_start(12) + 0.5, 0.0, 0.55, "out"),                  # joinha!
        ("plim", TOTAL + END_TEXT_T0 + 0.6 + 0.4, 0.0, 0.5, "out")]       # "CENTAVO" chegando
+# ---- kit das referências (regras: teclado/clique/obturador/UI/riser/whoosh/hit) ----
+REVEAL = seg_start(14) + 4.0   # "ELE TÁ ME SEGUINDO"
+sfx[2] = ("ui", seg_start(6) + 0.3, 0.0, 0.5, "kit")                    # animação do box [ sensor ] -> som de interface
+sfx += [("whoosh", seg_start(5), 0.05, 0.6, "kit"),                      # zoom in "dá um close"
+        ("obturador", seg_start(7), 0.05, 0.45, "kit"),                  # troca de cena (unboxing -> montagem)
+        ("clique", seg_start(10) + 0.3, 0.0, 0.5, "kit"),                # "ligando" aparece na tela
+        ("whoosh", seg_start(12), 0.05, 0.6, "kit"),                     # zoom in no joinha
+        ("deu_errado", seg_start(13), 0.0, 0.35, "kit"),                 # deu errado (preto e branco)
+        ("riser", REVEAL, 1.4, 0.55, "kit"),                             # tensão antes da revelação (termina no reveal)
+        ("hit", REVEAL + 0.02, 0.0, 0.6, "kit")]                         # depois de revelar: "ele tá me seguindo"
 
 # ---------- render ----------
 BW, BW_SEGS = ",hue=s=0", {13}  # quando algo dá errado: preto e branco ("por que ele não tá me seguindo?")
@@ -229,7 +230,7 @@ fc.append(f"[vc]tpad=stop_mode=clone:stop_duration={END},{LOOK},subtitles='{ass_
 fc.append(f"[ac]apad=pad_dur={END}[acp]")
 mix = ["[acp]"]
 for j, (name, peak, inner, vol, where) in enumerate(sfx):
-    idx = len(inputs) // 2; inputs += ["-i", f"{SONS if where == 'sons' else OUT}/{name}.wav"]
+    idx = len(inputs) // 2; inputs += ["-i", f"{ {'sons': SONS, 'kit': SONS + '/kit'}.get(where, OUT) }/{name}.wav"]
     start = peak - inner
     cut = max(-start, 0)
     ms = int(max(start, 0) * 1000)
@@ -238,7 +239,7 @@ fc.append("".join(mix) + f"amix=inputs={len(mix)}:normalize=0:duration=first,lou
 
 cmd = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", *inputs, "-filter_complex", ";".join(fc),
        "-map", "[vout]", "-map", "[aout]", "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p",
-       "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", f"{OUT}/tripe_v11.mp4"]
+       "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", f"{OUT}/tripe_v13.mp4"]
 subprocess.run(cmd, check=True)
 print(f"OK duração {TOTAL:.1f}s, {len(caps)} legendas")
 for a, b, ch in caps: print(f"{a:6.2f} {' '.join(c[0] for c in ch)}")
