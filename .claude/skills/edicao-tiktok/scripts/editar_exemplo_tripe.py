@@ -206,14 +206,19 @@ sfx += [("whoosh", seg_start(5), 0.05, 0.6, "kit"),                      # zoom 
 BW, BW_SEGS = ",hue=s=0", {13}  # quando algo dá errado: preto e branco ("por que ele não tá me seguindo?")
 inputs, fc, vlabels, alabels = [], [], [], []
 srcidx = {}
-for f in ("IMG_6185", "IMG_6187"):
-    srcidx[f] = len(inputs) // 2; inputs += ["-i", f"{PROXY}/{f}.mp4"]
+# qualidade: cada trecho sai direto do original 4K (crop do zoom feito no 4K, depois reduz para 1080)
+# num arquivo intermediário quase sem perda; assim não estoura a memória e não amplia imagem pequena.
+MEZ = f"{OUT}/trechos"; os.makedirs(MEZ, exist_ok=True)
 LOOK = "eq=contrast=1.06:saturation=1.14:brightness=0.01,colorbalance=rs=0.04:gs=0.01:bs=-0.04:rm=0.03:bm=-0.03"
 for i, (seg, o, d) in enumerate(timeline):
     f, a, b, sp, z, mute = seg
-    k = srcidx[f]
-    cw, ch = int(W / z) // 2 * 2, int(H / z) // 2 * 2
-    fc.append(f"[{k}:v]trim={a}:{b},setpts=(PTS-STARTPTS)/{sp},crop={cw}:{ch}:(iw-{cw})/2:(ih-{ch})/2.6,scale={W}:{H},fps=30,setsar=1{BW if i in BW_SEGS else ''}[v{i}]")
+    mez = f"{MEZ}/t{i:02d}.mkv"
+    subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-ss", str(a), "-i", f"{S}/brutos/{f}.mov", "-t", f"{b - a:.3f}",
+                    "-vf", f"crop=iw/{z}:ih/{z}:(iw-iw/{z})/2:(ih-ih/{z})/2.6,scale={W}:{H}:flags=lanczos:in_range=full:out_range=tv,setsar=1",
+                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "8", "-pix_fmt", "yuv420p", "-c:a", "pcm_s16le", "-ar", "48000", mez], check=True)
+    k = len(inputs) // 2; inputs += ["-i", mez]
+    a, b = 0, b - a  # o trecho já começa no ponto de corte
+    fc.append(f"[{k}:v]trim={a}:{b},setpts=(PTS-STARTPTS)/{sp},fps=24{BW if i in BW_SEGS else ''}[v{i}]")
     if mute:
         # som de acelerada: o áudio real acelerado (4x mais rápido, uma oitava acima)
         fc.append(f"[{k}:a]atrim={a}:{b},asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=stereo,"
@@ -238,8 +243,9 @@ for j, (name, peak, inner, vol, where) in enumerate(sfx):
 fc.append("".join(mix) + f"amix=inputs={len(mix)}:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5:LRA=11,afade=t=out:st={TOTAL+END-0.8:.2f}:d=0.8[aout]")
 
 cmd = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", *inputs, "-filter_complex", ";".join(fc),
-       "-map", "[vout]", "-map", "[aout]", "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p",
-       "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", f"{OUT}/tripe_v13.mp4"]
+       "-map", "[vout]", "-map", "[aout]", "-c:v", "libx264", "-preset", "slow", "-crf", "16", "-maxrate", "25M", "-bufsize", "50M", "-profile:v", "high", "-level", "4.2", "-g", "48",
+       "-pix_fmt", "yuv420p", "-color_range", "tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-r", "24",
+       "-c:a", "aac", "-b:a", "256k", "-ar", "48000", "-movflags", "+faststart", f"{OUT}/tripe_v14.mp4"]
 subprocess.run(cmd, check=True)
 print(f"OK duração {TOTAL:.1f}s, {len(caps)} legendas")
 for a, b, ch in caps: print(f"{a:6.2f} {' '.join(c[0] for c in ch)}")

@@ -85,3 +85,15 @@ barulho de acelerada na parte acelerada.
 - Kit de sons em `sons/kit/` (o script lê de `EDIT_WORK/sons/kit`; copiar para lá). Origem: uisfx (npm, CC0),
   remotion.media (`https://remotion.media/<nome>.wav`, licença por som não confirmada — conferir antes de uso comercial),
   riser/hit sintetizados com ffmpeg `aevalsrc`.
+
+## Qualidade de exportação (ela reclamou que ficava estranho depois de postar)
+
+- **Cortar e dar zoom a partir do original 4K**, nunca da cópia 1080: cada trecho vai para um intermediário
+  (`crop` do zoom no 4K → `scale` lanczos para 1080x1920, x264 crf 8) e só então monta. Montar os 15 trechos
+  direto do 4K num único ffmpeg estoura a memória (SIGKILL).
+- **Manter o fps do original** (iPhone dela grava 24): converter 24→30 repete quadros e o vídeo dá trancos.
+- Original vem em `yuvj420p` (faixa cheia): converter para `tv` no scale e **marcar a cor** na saída
+  (`-color_range tv -colorspace bt709 -color_primaries bt709 -color_trc bt709`), senão o app adivinha e muda a cor.
+- Final: H.264 high 4.2, crf 16, maxrate 25M, GOP 2 s, AAC 256k 48 kHz, `+faststart`, 1080x1920.
+- Dicas para ela: TikTok "Permitir upload em alta qualidade"; Instagram "Carregar com a mais alta qualidade";
+  postar no Wi-Fi; não passar o arquivo pelo WhatsApp; não reaplicar filtros/cortes dentro do app.
