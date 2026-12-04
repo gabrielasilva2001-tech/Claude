@@ -58,6 +58,21 @@ Kit aprovado na v12 (regras tiradas dos tutoriais de SFX que ela mandou), em `so
 - **plim/bling** (sinos sintetizados no script) → joinha, rótulo de destaque, palavra-chave do fechamento.
 - Parte acelerada → **o próprio áudio acelerado** (asetrate 2x + atempo 2 = 4x), só durante a aceleração.
 
+## Formato sério / impacto (vídeo "metas 2026", v4) — `scripts/editar_exemplo_metas_serio.py`
+
+- **Imagem original, sem filtro**: nada de `eq`/colorbalance nem preto e branco (ela pediu para tirar). Só corte do 4K + lanczos.
+  Zoom máximo 2.0 no 4K vertical (= pixel nativo em 1080, sem ampliar).
+- **Cortes justos**: só a melhor tomada de cada frase (normalmente a última); tirar respiros pela energia da fala
+  (limite -48 dB, pausa ≥0,26 s); transcrever cada pedaço entre pausas separado para achar frases recomeçadas
+  (o Whisper "esconde" tentativas dentro de palavras longas).
+- **Foco nas frases importantes**: push-in lento (zoompan no 4K, 1.75→2.0) + palavras-chave em rosa na legenda
+  (rosa claro parada, rosa forte e 118% quando falada).
+- **Sons profissionais** (ela pediu "sons de corte profissionais, impactantes"): kit `sons/kit_pro/` (Mixkit, licença gratuita
+  para vídeo): 1490/166/168 whoosh de transição na troca de assunto; 1143 whoosh + impacto grave ao entrar no close de frase-chave;
+  790 riser que corta seco antes da frase principal; 498 batida grave em frase séria; 772 impacto de zoom; 1464 swoosh curto em
+  texto/item de lista; 2909 impacto de trailer no fechamento. Pico do som alinhado no quadro do corte, volume 0,2–0,4.
+- Correção de fala errada (ex.: ano trocado): corrigir na legenda + caixinha "[ correção: ... ]".
+
 ## O que ela NÃO quer (não repetir)
 
 - O primeiro áudio que ela mandou (a gravação de "passando/whoosh" do CapCut) — **nunca usar**.
