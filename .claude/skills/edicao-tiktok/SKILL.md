@@ -70,7 +70,9 @@ Cada som precisa de um motivo na tela, no quadro exato. Um som por vez.
   Se a fala acaba logo, CONGELAR o último quadro (~0,85 s, sem som) — deixar o vídeo correr mostra ela já tirando a calça.
 - **Entrega pro celular**: arquivo >100 MB não salva; comprimir em H.264 baixo fica péssimo. Usar HEVC
   (`libx265 -crf 22 -tag:v hvc1`) → mesma qualidade com ~metade do tamanho.
-- **Clipes azulados**: corrigir só METADE do azul por clipe (pelo piso branco) e clarear o piso pra ~185 — correção
+- **Qualquer correção de cor** (até balanço de branco) ela chamou de "filtro" e pediu pra tirar (v10 do ep. 1):
+  entregar com a cor original da gravação, a menos que ela peça.
+- (antigo) **Clipes azulados**: corrigir só METADE do azul por clipe (pelo piso branco) e clarear o piso pra ~185 — correção
   total deixou o jeans cinza e a calça difícil de ver.
 - **Cortar o final** (precisa do "E foi isso. Beijo!" e congelar) e **cortar piadas/contexto** dela (ex.: Ana Castela,
   calças de trabalho). Repetição de propósito (piada) não pode ser tirada pela detecção automática.

@@ -444,7 +444,7 @@ for i, (seg, o, d, z) in enumerate(timeline):
     n = round(d * 30)
     pf = f"{PCS}/{i:03d}.mkv"; lst.append(f"file '{pf}'")
     subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-ss", f"{max(a-1,0):.3f}", "-i", f"{PROXY}/IMG_{f}.mp4",
-        "-filter_complex", f"[0:v]trim=start={a-max(a-1,0):.4f},setpts=(PTS-STARTPTS)/{SPEED},crop={cw}:{chh}:(iw-{cw})/2:(ih-{chh})*0.62,scale={W}:{H},fps=30,setsar=1,{wb(f)},format=yuv420p,{('trim=end_frame=%d,tpad=stop_mode=clone:stop=%d,' % (round((MUTE[i]-a)/SPEED*30), n)) if i in MUTE else ''}trim=end_frame={n}[v];"
+        "-filter_complex", f"[0:v]trim=start={a-max(a-1,0):.4f},setpts=(PTS-STARTPTS)/{SPEED},crop={cw}:{chh}:(iw-{cw})/2:(ih-{chh})*0.62,scale={W}:{H},fps=30,setsar=1,format=yuv420p,{('trim=end_frame=%d,tpad=stop_mode=clone:stop=%d,' % (round((MUTE[i]-a)/SPEED*30), n)) if i in MUTE else ''}trim=end_frame={n}[v];"
         f"[0:a]atrim=start={a-max(a-1,0):.4f},asetpts=PTS-STARTPTS,atempo={SPEED},aresample=48000,aformat=channel_layouts=stereo,atrim=end={n/30:.4f},apad=whole_dur={n/30:.4f},"
         f"afade=t=in:d=0.02,afade=t=out:st={(max(n/30-0.03,0) if i not in MUTE else max((MUTE[i]-a)/SPEED-0.04,0)):.3f}:d={0.03 if i not in MUTE else 0.06}[a]",
         "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "veryfast", "-crf", "12", "-c:a", "pcm_s16le", pf], check=True)
