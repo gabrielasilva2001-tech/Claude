@@ -37,7 +37,7 @@ O script `scripts/editar_exemplo_tripe.py` é a edição aprovada completa: **co
   Informação técnica em Poppins com colchetes rosa: "[ sensor de rastreamento ]".
 - **Cortes secos + zoom alternado** (1.0 ↔ 1.10–1.20 a cada corte). Tela renova a cada 1–2 s.
 - **Partes longas de ação (montar algo):** acelerar 4x.
-- **Cor:** **cor original da câmera, sem ajuste** (no Lark M2 ela percebeu o "filtro" quente/saturado e pediu pra tirar; `LOOK = "null"`).
+- **Cor:** levemente mais quente e saturada (`eq=contrast=1.06:saturation=1.14`, colorbalance quente).
 - **Quando algo dá errado** ("por que ele não tá me seguindo?"): cena em **preto e branco** + rótulo "ué?".
 - **Fechamento:** congelar no sorriso dela (no meio do quadro!), frase de fechamento no topo com
   **palavras chegando uma a uma com pulinho** (desfoque→nítido, estica e assenta), 2ª linha maior em rosa,
