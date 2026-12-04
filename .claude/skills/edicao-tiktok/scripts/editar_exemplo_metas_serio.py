@@ -90,6 +90,9 @@ for i, (a, b, fr, _) in enumerate(P):
 def I(t0):
     return next(k for k, p in enumerate(P) if abs(p[0] - t0) < 0.01)
 
+# final: não aparar a última palavra ("próximo" termina baixinho) — deixa um respiro curto depois dela
+la, lb, li, lf = SUB[-1]; SUB[-1] = (la, min(P[li][1], lb + 0.45), li, lf)
+
 def ts(t):
     t = max(t, 0); h = int(t // 3600); m = int(t % 3600 // 60); s = t % 60
     return f"{h}:{m:02d}:{s:05.2f}"
@@ -264,14 +267,14 @@ ACCENT = f"{MK}/1464.mp3"      # swoosh curtinho (texto/item entrando)
 TICK = f"{S}/sons/kit/ui.wav"  # som de interface (check do checklist)
 CHECK = f"{MK}/1120-preview.mp3"   # Mixkit "Modern click box check" (pico em 0,10 s)
 sfx = [
-    (DEEP, seg_start(I(236.66)), 0.55, 0.2, 1.4),        # close: "não cumpri a maioria delas"
-    (SW_AIR, seg_start(I(270.72)), 0.32, 0.12, 0.75),    # virada: "e tá tudo bem"
-    (SW_FAST, seg_start(I(335.28)), 0.72, 0.1, 0.8),     # "mas isso não significa"
-    (DEEP, seg_start(I(375.18)), 0.55, 0.2, 1.4),        # close: "não sou a mesma Gabriela"
+    (DEEP, seg_start(I(236.66)), 0.55, 0.1, 1.4),        # close: "não cumpri a maioria delas"
+    (SW_AIR, seg_start(I(270.72)), 0.32, 0.06, 0.75),    # virada: "e tá tudo bem"
+    (SW_FAST, seg_start(I(335.28)), 0.72, 0.05, 0.8),     # "mas isso não significa"
+    (DEEP, seg_start(I(375.18)), 0.55, 0.1, 1.4),        # close: "não sou a mesma Gabriela"
     (CHECK, T_NEVE + 0.13, 0.10, 0.85, 0.24),            # check verde de cada item
     (CHECK, T_RIO + 0.13, 0.10, 0.85, 0.24),
     (CHECK, T_MIM + 0.13, 0.10, 0.85, 0.24),
-    (DEEP, seg_start(I(535.80)), 0.55, 0.15, 1.4),       # close: "você não precisa se punir"
+    (DEEP, seg_start(I(535.80)), 0.55, 0.08, 1.4),       # close: "você não precisa se punir"
 ]
 
 # ---------- trechos a partir do 4K, sem filtro de cor ----------
@@ -315,7 +318,7 @@ for j, (path, peak, inner, vol, dur) in enumerate(sfx):
               f"afade=t=out:st={max(dur-cut-0.12,0.05):.2f}:d=0.12,volume={vol},adelay={ms}|{ms}[s{j}]")
     mix.append(f"[s{j}]")
 fc.append("".join(mix) + f"amix=inputs={len(mix)}:normalize=0:duration=first,loudnorm=I=-13:TP=-1.5:LRA=11,"
-          f"afade=t=out:st={TOTAL-0.06:.2f}:d=0.06[aout]")
+          f"afade=t=out:st={TOTAL-0.3:.2f}:d=0.3[aout]")
 final = f"{OUT}/metas_{VERSION}.mp4"
 cmd = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", *inputs, "-filter_complex", ";".join(fc),
        "-map", "[vout]", "-map", "[aout]", "-c:v", "libx264", "-preset", "slow", "-crf", "15", "-maxrate", "30M", "-bufsize", "60M",

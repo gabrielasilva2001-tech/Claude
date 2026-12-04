@@ -83,7 +83,8 @@ Kit aprovado na v12 (regras tiradas dos tutoriais de SFX que ela mandou), em `so
 - Não repetir a mesma ideia no final: só a última frase de fechamento.
 - **v9 (versão final dela)**: menos poluído — só 3 impactos graves (vol ~0,15–0,2) nas frases mais fortes + 2 whooshes bem baixos (~0,1);
   sem riser, batida, impacto de trailer. Check do checklist = Mixkit 1120 "Modern click box check" (`sons/kit_pro/check_1120.mp3`).
-  Final seco (corta depois da última palavra, sem congelar/texto). Sem caixinha de correção (só a legenda corrigida).
+  Final seco (corta depois da última palavra, sem congelar/texto) — mas NUNCA aparar a última palavra: deixar ~0,45 s depois dela
+  e fade de áudio de 0,3 s (o "próximo" dela termina baixinho e foi comido na v10). Transições: impactos ~0,1, whooshes ~0,05. Sem caixinha de correção (só a legenda corrigida).
 - **Música**: ela mesma coloca no app (não gostou da trilha que escolhi). Entregar sem música.
 - **Ruído de fundo (passarinhos)**: `scripts/tirar_ruido.py` com DeepFilterNet3, 2 passadas, aplicado só na voz (efeitos não passam).
   Modelo: huggingface.co/niobures/DeepFilterNet → models/onnx/DeepFilterNet/DeepFilterNet3.zip (o GitHub oficial está bloqueado);
