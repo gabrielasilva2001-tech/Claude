@@ -72,6 +72,15 @@ Kit aprovado na v12 (regras tiradas dos tutoriais de SFX que ela mandou), em `so
   790 riser que corta seco antes da frase principal; 498 batida grave em frase séria; 772 impacto de zoom; 1464 swoosh curto em
   texto/item de lista; 2909 impacto de trailer no fechamento. Pico do som alinhado no quadro do corte, volume 0,2–0,4.
 - Correção de fala errada (ex.: ano trocado): corrigir na legenda + caixinha "[ correção: ... ]".
+- **Legenda formal** (v6, aprovada para vídeo sério): Poppins SemiBold 58 branca, sem contorno, sombra suave, blocos de até 5 palavras,
+  palavras ainda não ditas apagadas (alpha 9A), palavra-chave em rosa claro. Sem amarelo, sem pulinho. (Amarelo dinâmico fica para unboxing/rotina.)
+- **Sem rótulos soltos em Caveat** ("e tá tudo bem", "outra Gabriela"...) — ela não gosta das "palavras perdidas" no vídeo.
+- **Checklist de verdade** quando ela lista coisas: bolinha branca que vira círculo verde (#34C759) com check branco,
+  texto Poppins à direita, título pequeno rosa ("fora da lista:"), som de interface no check. Desenho ASS (\p1) no script.
+- **Cortar quando ela olha pro iPad/roteiro**: `scripts/olhar_pra_baixo.py` (MediaPipe FaceLandmarker, blendshape eyeLookDown > 0.5
+  por ≥0,25 s; piscada é 1 quadro). Trocar por outra tomada em que ela olha pra câmera, aparar o começo/fim, ou tirar a frase.
+  Precisa de `pip install mediapipe` + `apt-get install libegl1 libgles2` + modelo face_landmarker.task (storage.googleapis.com).
+- Não repetir a mesma ideia no final: só a última frase de fechamento.
 
 ## O que ela NÃO quer (não repetir)
 
