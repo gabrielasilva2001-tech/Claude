@@ -37,7 +37,7 @@ O script `scripts/editar_exemplo_tripe.py` é a edição aprovada completa: **co
   Informação técnica em Poppins com colchetes rosa: "[ sensor de rastreamento ]".
 - **Cortes secos + zoom alternado** (1.0 ↔ 1.10–1.20 a cada corte). Tela renova a cada 1–2 s.
 - **Partes longas de ação (montar algo):** acelerar 4x.
-- **Cor:** levemente mais quente e saturada (`eq=contrast=1.06:saturation=1.14`, colorbalance quente).
+- **Cor:** **cor original da câmera, sem ajuste** (no Lark M2 ela percebeu o "filtro" quente/saturado e pediu pra tirar; `LOOK = "null"`).
 - **Quando algo dá errado** ("por que ele não tá me seguindo?"): cena em **preto e branco** + rótulo "ué?".
 - **Fechamento:** congelar no sorriso dela (no meio do quadro!), frase de fechamento no topo com
   **palavras chegando uma a uma com pulinho** (desfoque→nítido, estica e assenta), 2ª linha maior em rosa,
@@ -65,6 +65,9 @@ Kit aprovado na v12 (regras tiradas dos tutoriais de SFX que ela mandou), em `so
 - **Som de teclado/digitação** (sintetizado ou do uisfx `typing`) — ela achou péssimo nas duas tentativas.
 - Som solto sem nada acontecendo na tela; som longo (tipo música inteira) em transição.
 - Título grande ocupando a tela.
+- **Gancho/cena de impacto (aprovado no unboxing Lark M2, v2):** UM trecho só (a reação mais forte), **sem título e sem legenda**
+  (suspense); a legenda começa na cena seguinte. Se ela repete a mesma reação ao longo do vídeo ("vou chorar" várias vezes),
+  é pra eu escolher a melhor: usar só no gancho e tirar as outras do resto do vídeo. Edição aprovada: `edicoes/editar_lark_m2.py`.
 - Repetir "tem na minha vitrine" no final / cartão "Gostou? / me segue".
 - Congelar o final num quadro vazio (sem ela).
 - Legenda inventada quando a transcrição não tem certeza.
