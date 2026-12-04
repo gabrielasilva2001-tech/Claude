@@ -1,4 +1,4 @@
-"""Unboxing Hollyland Lark M2 — v1 (adaptado da edição aprovada do tripé).
+"""Unboxing Hollyland Lark M2 — v2 (adaptado da edição aprovada do tripé).
 Gancho: abrindo a caixa + "eu quero chorar" / "eu vou chorar"; depois a história em cortes secos.
 """
 import json, subprocess, os
@@ -14,7 +14,6 @@ F = "IMG_7402"
 # (nome, início, fim, velocidade, zoom, modo)  modo: None=normal | "fast"=acelerado | "low"=só ambiente baixo
 SEGS = [
     ("hook1", 159.70, 164.00, 1, 1.00, None),   # abre a caixa, tampa a boca: "eu quero chorar"
-    ("hook2", 173.10, 175.30, 1, 1.18, None),   # "eu vou chorar"
     ("sonho", 6.12, 8.74, 1, 1.00, None),       # vem abrir a realização do sonho comigo
     ("felic", 10.10, 12.86, 1, 1.12, None),     # eu tô contendo a minha felicidade
     ("clt", 46.80, 52.12, 1, 1.15, None),       # quem tá pagando é o meu CLT
@@ -28,7 +27,6 @@ SEGS = [
     ("estragar", 108.26, 110.26, 1, 1.12, None),# não quero estragar a caixa
     ("faca", 113.68, 115.26, 1, 1.00, None),    # a faca de serrinha tá mais cega
     ("corta4x", 115.30, 120.80, 4, 1.00, "fast"),
-    ("quase", 120.86, 122.26, 1, 1.15, None),   # tô quase chorando, juro
     ("combo", 134.80, 137.34, 1, 1.12, None),   # comprei o combo, vem tudo
     ("luta4x", 139.30, 146.00, 4, 1.00, "fast"),
     ("manual", 146.10, 147.70, 1, 1.15, None),  # tem um manual pra abrir? (preto e branco)
@@ -51,8 +49,8 @@ SEGS = [
 ]
 # zoom alternado a cada corte (1.0 <-> 1.12/1.15/1.18); final em 1.0 pra congelar o sorriso no meio
 _Z = [1.12, 1.15, 1.18]
-SEGS = SEGS[:2] + [(s[0], s[1], s[2], s[3], 1.0 if (k % 2 == 0 or k == len(SEGS) - 3) else _Z[(k // 2) % 3], s[5])
-                   for k, s in enumerate(SEGS[2:])]
+SEGS = SEGS[:1] + [(s[0], s[1], s[2], s[3], 1.0 if (k % 2 == 0 or k == len(SEGS) - 3) else _Z[(k // 2) % 3], s[5])
+                   for k, s in enumerate(SEGS[1:])]
 IDX = {s[0]: i for i, s in enumerate(SEGS)}
 
 FIX = {7.74: "do", 7.84: "", 7.94: "sonho", 27.12: "prezei", 85.18: "beach", 85.38: "tennis,",
@@ -83,7 +81,7 @@ def at_word(n, src_t): return out_time(IDX[n], src_t)
 caps, seg_end = [], []
 for i, (seg, o, d) in enumerate(timeline):
     name, a, b, sp, z, mode = seg
-    if mode: continue
+    if mode or name == "hook1": continue  # gancho sem legenda (suspense)
     chunk = []
     for w in [w for w in words if w["end"] > a + 0.08 and w["start"] < b - 0.05]:
         txt = FIX.get(round(w["start"], 2), w["word"].strip())
@@ -166,15 +164,7 @@ for a, b, ch in caps:
         ass += f"Dialogue: 0,{ts(ea)},{ts(eb)},Cap,,0,0,0,,{pop}{' '.join(body)}\n"
 for a, b, st, x, y, txt in overlays:
     ass += f"Dialogue: 1,{ts(a)},{ts(b)},{st},,0,0,0,,{{\\pos({x},{y})}}{txt}\n"
-# título de abertura (estilo aprovado na v13)
-T_END = 3.6
-def soft(x, y, extra=""):
-    return r"{\move(%d,%d,%d,%d,0,260)\fscx92\fscy92\fad(220,200)\t(0,260,\fscx100\fscy100)%s}" % (x, y + 30, x, y, extra)
-for t0, st, x, y, extra, txt in [
-        (0.15, "Round", 540, 250, r"\fs130", "abrindo o meu"),
-        (0.45, "RoundPink", 540, 380, r"\fs170", "sonho"),
-        (0.80, "Serif", 690, 495, r"\fs110\frz-6\c&H8CECF2&", "Lark M2")]:
-    ass += f"Dialogue: 1,{ts(t0)},{ts(T_END)},{st},,0,0,0,,{soft(x, y, extra)}{txt}\n"
+# sem título de abertura (pedido dela na v2)
 open(f"{OUT}/legendas.ass", "w").write(ass)
 
 # ---------- sons ----------
@@ -189,7 +179,6 @@ bell("bling", [(1318.5, 0.45, 9, 0), (1975.5, 0.5, 7, 0.07), (2637, 0.15, 11, 0.
 SONS = f"{S}/sons/kit"
 # (som, momento na timeline, pico dentro do som, volume, origem)
 sfx = [
-    ("whoosh", seg_start("hook2"), 0.05, 0.55, "kit"),          # zoom forte no "eu vou chorar"
     ("obturador", seg_start("sonho"), 0.05, 0.45, "kit"),       # gancho -> começo da história
     ("bling", LARK_T, 0.0, 0.5, "out"),                         # [ Hollyland Lark M2 ]
     ("deu_errado", seg_start("manual"), 0.0, 0.35, "kit"),      # não consegue abrir (preto e branco)
@@ -203,7 +192,7 @@ sfx = [
 
 # ---------- render ----------
 BW_SEGS = {IDX["manual"]}
-LOOK = "eq=contrast=1.06:saturation=1.14:brightness=0.01,colorbalance=rs=0.04:gs=0.01:bs=-0.04:rm=0.03:bm=-0.03"
+LOOK = "null"  # v2: sem ajuste de cor, cor original da câmera
 MEZ = f"{OUT}/trechos"; os.makedirs(MEZ, exist_ok=True)
 inputs, fc, vlabels = [], [], []
 for i, (seg, o, d) in enumerate(timeline):
@@ -245,7 +234,7 @@ cmd = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", *inputs, "-filter_c
        "-map", "[vout]", "-map", "[aout]", "-c:v", "libx264", "-preset", "slow", "-crf", "16", "-maxrate", "25M", "-bufsize", "50M",
        "-profile:v", "high", "-level", "4.2", "-g", str(FPS * 2),
        "-pix_fmt", "yuv420p", "-color_range", "tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-r", str(FPS),
-       "-c:a", "aac", "-b:a", "256k", "-ar", "48000", "-movflags", "+faststart", f"{OUT}/lark_m2_v1.mp4"]
+       "-c:a", "aac", "-b:a", "256k", "-ar", "48000", "-movflags", "+faststart", f"{OUT}/lark_m2_v2.mp4"]
 subprocess.run(cmd, check=True)
 print(f"OK duração {TOTAL + END:.1f}s, {len(caps)} legendas")
 for a, b, ch in caps: print(f"{a:6.2f} {' '.join(c[0] for c in ch)}")
