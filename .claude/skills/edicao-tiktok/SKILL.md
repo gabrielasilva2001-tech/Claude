@@ -37,16 +37,20 @@ O script `scripts/editar_exemplo_tripe.py` é a edição aprovada completa: **co
   Informação técnica em Poppins com colchetes rosa: "[ sensor de rastreamento ]".
 - **Cortes secos + zoom alternado** (1.0 ↔ 1.10–1.20 a cada corte). Tela renova a cada 1–2 s.
 - **Partes longas de ação (montar algo):** acelerar 4x.
-- **Cor:** levemente mais quente e saturada (`eq=contrast=1.06:saturation=1.14`, colorbalance quente).
+- **Cor: SEM FILTRO.** Ela pediu pra tirar qualquer filtro de cor (vídeo da We Pink). Não usar eq/colorbalance;
+  a cor fica como foi gravada.
 - **Quando algo dá errado** ("por que ele não tá me seguindo?"): cena em **preto e branco** + rótulo "ué?".
 - **Fechamento: FINAL NORMAL.** O vídeo termina na última fala dela, com corte seco e o vídeo rodando.
   **Sem** congelar a imagem, **sem** frase de fechamento na tela e **sem** escurecer até o preto.
   Ela odiou o final congelado com "Comprei no escuro e ARRASEI ✦" (vídeo da We Pink, nov/2026), mesmo
   com o tripé tendo usado esse final antes. O fechamento do tripé no script de exemplo **não vale mais**.
-- **Imagem flutuante do produto (ela pediu):** quando ela fala de um produto, um cartão com a foto dele
-  (recortada do próprio vídeo, no quadro em que o nome aparece nítido), borda branca arredondada, sombra,
-  inclinado ±4°, entra deslizando da direita e fica boiando ~2 s no lado direito (x≈690, y≈430). Ver `cartoes.py`
-  do vídeo da We Pink: recorte → cartão PNG → overlay no ffmpeg.
+- **Frasco flutuante do produto (ela pediu):** pegar a **foto oficial do site da marca** e recortar só o frasco,
+  sem fundo e sem caixa (rembg, modelo `isnet-general-use`). O frasco fica boiando no lado direito (y≈380, ~400 px de altura),
+  com sombra suave e inclinação de ±5°, **durante toda a parte em que ela fala daquele produto** (cada take dele).
+  Entra deslizando da direita e sai com fade. A We Pink tem catálogo VTEX:
+  `https://www.wepink.com.br/api/catalog_system/pub/products/search?ft=<nome>` devolve as fotos
+  (escolher a versão "Desodorante Colônia 100ml" que bate com o frasco do vídeo). Ver `frascos.py` do vídeo da We Pink.
+  A foto recortada do próprio vídeo (cartão) ela achou que poderia ficar amadora; prefere a oficial.
 - **Do vídeo de referência dela (talking head, perto da câmera):** palavra/número gigante no peito por 1–2 s
   ("4 PERFUMES", "TEM PRESENÇA") e **tópico numerado** quando muda de assunto ("1 · FATAL BLACK").
 - **Enquadramento:** aproximar (zoom 1.4–1.55) e tirar o que sobra (teto do carro); renderizar do original 4K.
