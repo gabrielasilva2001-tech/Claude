@@ -430,11 +430,12 @@ if os.environ.get("DRY"): print(f"DRY duração {TOTAL+END:.1f}s, {len(timeline)
 # balanço de branco por clipe: piso branco de cada clipe igualado ao dos clipes de cor certa (6385/6412)
 PISO = json.load(open(f"{OUT}/piso.json"))
 TR, TG, TB = PISO["6412"]
-def wb(f, amt=0.5, target=185):   # metade da correção (jeans continua azul) + clareia pro piso ficar ~185
+def wb(f, amt=0.8):   # SÓ clipes azulados (piso B/R > 1.2): iguala ao tom dos normais, sem mudar o brilho
     r, g, b = PISO[f]
+    if b / r < 1.2: return ""
     gr = 1 + amt * ((TR / TG) * g / r - 1); gb = 1 + amt * ((TB / TG) * g / b - 1)
-    k = min(1.35, max(1.0, target / g))
-    return f"colorchannelmixer=rr={gr*k:.3f}:gg={k:.3f}:bb={gb*k:.3f}"
+    k = (0.299*r + 0.587*g + 0.114*b) / (0.299*r*gr + 0.587*g + 0.114*b*gb)
+    return f"colorchannelmixer=rr={gr*k:.3f}:gg={k:.3f}:bb={gb*k:.3f},"
 # 1) cada corte vira um arquivo (evita estourar a memória com dezenas de trims do mesmo arquivo)
 PCS = f"{OUT}/pecas"; os.makedirs(PCS, exist_ok=True)
 lst = []
@@ -444,7 +445,7 @@ for i, (seg, o, d, z) in enumerate(timeline):
     n = round(d * 30)
     pf = f"{PCS}/{i:03d}.mkv"; lst.append(f"file '{pf}'")
     subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-ss", f"{max(a-1,0):.3f}", "-i", f"{PROXY}/IMG_{f}.mp4",
-        "-filter_complex", f"[0:v]trim=start={a-max(a-1,0):.4f},setpts=(PTS-STARTPTS)/{SPEED},crop={cw}:{chh}:(iw-{cw})/2:(ih-{chh})*0.62,scale={W}:{H},fps=30,setsar=1,format=yuv420p,{('trim=end_frame=%d,tpad=stop_mode=clone:stop=%d,' % (round((MUTE[i]-a)/SPEED*30), n)) if i in MUTE else ''}trim=end_frame={n}[v];"
+        "-filter_complex", f"[0:v]trim=start={a-max(a-1,0):.4f},setpts=(PTS-STARTPTS)/{SPEED},crop={cw}:{chh}:(iw-{cw})/2:(ih-{chh})*0.62,scale={W}:{H},fps=30,setsar=1,{wb(f)}format=yuv420p,{('trim=end_frame=%d,tpad=stop_mode=clone:stop=%d,' % (round((MUTE[i]-a)/SPEED*30), n)) if i in MUTE else ''}trim=end_frame={n}[v];"
         f"[0:a]atrim=start={a-max(a-1,0):.4f},asetpts=PTS-STARTPTS,atempo={SPEED},aresample=48000,aformat=channel_layouts=stereo,atrim=end={n/30:.4f},apad=whole_dur={n/30:.4f},"
         f"afade=t=in:d=0.02,afade=t=out:st={(max(n/30-0.03,0) if i not in MUTE else max((MUTE[i]-a)/SPEED-0.04,0)):.3f}:d={0.03 if i not in MUTE else 0.06}[a]",
         "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "veryfast", "-crf", "12", "-c:a", "pcm_s16le", pf], check=True)
