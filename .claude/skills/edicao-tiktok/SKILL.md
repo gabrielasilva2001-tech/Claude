@@ -32,7 +32,8 @@ O script `scripts/editar_exemplo_tripe.py` é a edição aprovada completa: **co
 - **Legenda da fala (ela ama):** Poppins SemiBold 68, branca com contorno, 2–3 palavras por vez, centro-baixo (MarginV 620).
   **Dinâmica:** cada bloco entra com pulinho (85%→100%) e a **palavra falada fica amarela e 8% maior**.
   Termina dentro da própria cena.
-- **Rótulos soltos no meio (ela gosta):** Caveat 104 creme, levemente inclinados, curtos e com personalidade:
+- **Rótulos soltos no meio — NO LARK M2 ELA ACHOU BREGA** ("obrigada, CLT!", "socorro", "olha ele!", "peruquinha!", "o antigo": tirar).
+  Manter só o informativo: "4x" na parte acelerada e os colchetes técnicos. Antes (tripé) ela tinha gostado de: Caveat 104 creme, levemente inclinados, curtos e com personalidade:
   "com IA?!", "tem na vitrine!", "joinha!", "ué?", "ligando", "montando... (4x)".
   Informação técnica em Poppins com colchetes rosa: "[ sensor de rastreamento ]".
 - **Cortes secos + zoom alternado** (1.0 ↔ 1.10–1.20 a cada corte). Tela renova a cada 1–2 s.

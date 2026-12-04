@@ -1,4 +1,4 @@
-"""Unboxing Hollyland Lark M2 — v2 (adaptado da edição aprovada do tripé).
+"""Unboxing Hollyland Lark M2 — v3 (adaptado da edição aprovada do tripé).
 Gancho: abrindo a caixa + "eu quero chorar" / "eu vou chorar"; depois a história em cortes secos.
 """
 import json, subprocess, os
@@ -116,16 +116,11 @@ l2 = bounce_line(["REALIZADO", "✦"], END_TEXT_T0 + 0.45, 0.25, lambda k: "&H3D
 LARK_T = at_word("lark", 64.20)
 CASE_T = seg_start("case") + 1.75     # tampa do estojo abrindo (252.65 no original)
 overlays = [
-    (seg_start("clt") + 1.2, seg_start("clt") + seg_dur("clt"), "Label", 560, 470, r"{\frz-5}" + POP + "obrigada, CLT!"),
     (LARK_T, LARK_T + 2.4, "Info", 540, 470, info("Hollyland Lark M2")),
-    (seg_start("antigo") + 0.6, seg_start("antigo") + seg_dur("antigo"), "Label", 560, 470, r"{\frz4}" + POP + "o antigo"),
-    (seg_start("abre4x"), seg_start("abre4x") + seg_dur("abre4x"), "Label", 540, 470, r"{\frz-3}" + POP + "abrindo... (4x)"),
-    (seg_start("corta4x"), seg_start("corta4x") + seg_dur("corta4x"), "Label", 540, 470, r"{\frz3}" + POP + "(4x)"),
-    (seg_start("luta4x"), seg_start("luta4x") + seg_dur("luta4x"), "Label", 540, 470, r"{\frz-3}" + POP + "tentando abrir... (4x)"),
-    (seg_start("manual"), seg_start("manual") + seg_dur("manual"), "Label", 540, 470, r"{\frz5}" + POP + "socorro"),
-    (CASE_T, seg_start("case") + seg_dur("case"), "Label", 560, 470, r"{\frz-5}" + POP + "olha ele!"),
+    (seg_start("abre4x"), seg_start("abre4x") + seg_dur("abre4x"), "Label", 540, 470, r"{\frz-3}" + POP + "4x"),
+    (seg_start("corta4x"), seg_start("corta4x") + seg_dur("corta4x"), "Label", 540, 470, r"{\frz3}" + POP + "4x"),
+    (seg_start("luta4x"), seg_start("luta4x") + seg_dur("luta4x"), "Label", 540, 470, r"{\frz-3}" + POP + "4x"),
     (seg_start("tipoc") + 0.2, seg_start("tipoc") + seg_dur("tipoc"), "Info", 540, 470, info("USB-C + Lightning")),
-    (seg_start("peruca") + 0.3, seg_start("peruca") + seg_dur("peruca"), "Label", 560, 470, r"{\frz-6}" + POP + "peruquinha!"),
     (seg_start("colar") + 0.2, seg_start("colar") + seg_dur("colar"), "Info", 540, 470, info("colar com ímã")),
     (TOTAL, TOTAL + END, "Title", 540, 300, r"{\fad(0,250)}" + l1),
     (TOTAL, TOTAL + END, "Title", 540, 400, r"{\fad(0,250)\fs92}" + l2),
@@ -185,7 +180,6 @@ sfx = [
     ("riser", CASE_T, 1.4, 0.5, "kit"),                         # tensão até o estojo abrir
     ("hit", CASE_T + 0.02, 0.0, 0.55, "kit"),                   # microfones aparecem
     ("ui", seg_start("tipoc") + 0.2, 0.0, 0.5, "kit"),          # [ USB-C + Lightning ]
-    ("plim", seg_start("peruca") + 0.3, 0.0, 0.45, "out"),      # peruquinha!
     ("ui", seg_start("colar") + 0.2, 0.0, 0.5, "kit"),          # [ colar com ímã ]
     ("plim", TOTAL + END_TEXT_T0 + 0.45, 0.0, 0.5, "out"),      # REALIZADO chegando
 ]
@@ -234,7 +228,7 @@ cmd = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", *inputs, "-filter_c
        "-map", "[vout]", "-map", "[aout]", "-c:v", "libx264", "-preset", "slow", "-crf", "16", "-maxrate", "25M", "-bufsize", "50M",
        "-profile:v", "high", "-level", "4.2", "-g", str(FPS * 2),
        "-pix_fmt", "yuv420p", "-color_range", "tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-r", str(FPS),
-       "-c:a", "aac", "-b:a", "256k", "-ar", "48000", "-movflags", "+faststart", f"{OUT}/lark_m2_v2.mp4"]
+       "-c:a", "aac", "-b:a", "256k", "-ar", "48000", "-movflags", "+faststart", f"{OUT}/lark_m2_v3.mp4"]
 subprocess.run(cmd, check=True)
 print(f"OK duração {TOTAL + END:.1f}s, {len(caps)} legendas")
 for a, b, ch in caps: print(f"{a:6.2f} {' '.join(c[0] for c in ch)}")
