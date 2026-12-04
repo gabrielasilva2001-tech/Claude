@@ -12,6 +12,7 @@ SRC = f"{S}/raw/IMG_7410.mov"
 OUT = f"{S}/render"; MEZ = f"{OUT}/trechos4"
 os.makedirs(MEZ, exist_ok=True)
 W, H, FPS = 1080, 1920, 30
+DN = f"{S}/audio/a48_dn2.wav"   # áudio limpo com DeepFilterNet3 (tira passarinhos/ruído)
 VERSION = sys.argv[1] if len(sys.argv) > 1 else "v4"
 ONLY_ASS = "--ass" in sys.argv
 MK = f"{S}/sons/mk"   # Mixkit (licença gratuita Mixkit Sound Effects: uso em vídeo, sem atribuição)
@@ -51,7 +52,7 @@ P = [
     (535.80, 541.00, push(1.80, 2.00, 0.45), "O importante é entender que você não precisa se punir porque a vida não saiu exatamente como você planejou."),
     (642.40, 647.35, push(1.75, 2.00, 0.45), "Porque não cumprir as metas que eu planejei pra um ano não me faz perder a vontade de planejar o próximo."),
 ]
-END = 3.2
+END = 0.0   # final seco: corta logo depois de "planejar o próximo"
 # palavras-chave (rosa) — destaque das frases importantes
 KEY = {"nenhuma", "maioria", "bem.", "fracassos", "esperanças", "tradição", "fracasso,", "obrigação", "mesma", "Gabriela.",
        "certo.", "neve.", "Rio", "focada", "boas.", "punir", "vontade", "próximo."}
@@ -195,11 +196,7 @@ check_row(T_NEVE - 0.15, LIST_END, 320, "conhecer a neve")
 check_row(T_RIO - 0.15, LIST_END, 410, "voltar pro Rio de Janeiro")
 check_row(T_MIM - 0.15, LIST_END, 500, "focar em mim")
 T_CORR = seg_start(I(226.66)) + 0.1
-overlays = [
-    (T_CORR, seg_end(I(226.66)), "Info", 540, 470, info("correção: lista de 2024, cumprida em 2025")),
-    (TOTAL, TOTAL + END, "Title", 540, 300, r"{\fad(0,250)}" + l1),
-    (TOTAL, TOTAL + END, "Title", 540, 385, r"{\fad(0,250)\fs76}" + l2),
-]
+overlays = []
 ass = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: {W}
@@ -249,7 +246,7 @@ for t0, st, x, y, extra, txt in [
         (0.45, "RoundPink", 540, 390, r"\fs150", "minhas metas"),
         (0.80, "Serif", 690, 505, r"\fs118\frz-6\c&H8CECF2&", "de 2026")]:
     ass += f"Dialogue: 1,{ts(t0)},{ts(T_END)},{st},,0,0,0,,{soft(x, y, extra)}{txt}\n"
-open(f"{OUT}/legendas4.ass", "w").write(ass)
+open(f"{OUT}/legendas6.ass", "w").write(ass)
 print(f"duração {TOTAL:.1f}s + {END}s, {len(SUB)} cortes, {len(caps)} legendas")
 if "--caps" in sys.argv:
     for a, b, ch in caps: print(f"{a:6.2f}-{b:6.2f} {' '.join(c[0] for c in ch)}")
@@ -265,27 +262,16 @@ RISER = f"{MK}/790.mp3"        # riser de trailer que corta seco
 TRAILER = f"{MK}/2909.mp3"     # impacto de trailer (fechamento)
 ACCENT = f"{MK}/1464.mp3"      # swoosh curtinho (texto/item entrando)
 TICK = f"{S}/sons/kit/ui.wav"  # som de interface (check do checklist)
+CHECK = f"{MK}/1120-preview.mp3"   # Mixkit "Modern click box check" (pico em 0,10 s)
 sfx = [
-    (SW_SMALL, seg_start(I(223.30)), 0.30, 0.22, 0.6),       # muda de assunto: 2024
-    (ACCENT, T_CORR, 0.11, 0.25, 0.3),               # [ correção ]
-    (SW_FAST, seg_start(I(232.22)), 0.72, 0.22, 0.8),        # 2025
-    (DEEP, seg_start(I(236.66)), 0.55, 0.38, 1.4),           # close: "não cumpri a maioria delas"
-    (SW_AIR, seg_start(I(270.72)), 0.32, 0.25, 0.75),        # virada: "e tá tudo bem"
-    (SW_SMALL, seg_start(I(287.92)), 0.30, 0.2, 0.6),        # "às vezes as coisas mudam"
-    (SW_FAST, seg_start(I(335.28)), 0.72, 0.2, 0.8),        # "mas isso não significa"
-    (RISER, seg_start(I(375.18)), 2.49, 0.2, 2.6),          # tensão crescendo até o corte...
-    (DEEP, seg_start(I(375.18)), 0.55, 0.4, 1.4),           # ...close: "não sou a mesma Gabriela"
-    (SW_AIR, seg_start(I(394.18)), 0.32, 0.2, 0.75),        # "até porque..."
-    (ZOOMHIT, seg_start(I(401.58)), 0.51, 0.3, 0.7),        # close: "tá tudo certo"
-    (ACCENT, seg_start(I(407.38)), 0.11, 0.22, 0.3),        # "fora da lista:" aparece
-    (TICK, T_NEVE + 0.13, 0.0, 0.5, 0.4),            # check verde de cada item
-    (TICK, T_RIO + 0.13, 0.0, 0.5, 0.4),
-    (TICK, T_MIM + 0.13, 0.0, 0.5, 0.4),
-    (THUMP, seg_start(I(431.02)), 0.08, 0.3, 1.2),          # "foram muito boas" (push-in)
-    (RISER, seg_start(I(535.80)), 2.49, 0.18, 2.6),         # tensão antes da frase principal
-    (DEEP, seg_start(I(535.80)), 0.55, 0.42, 1.4),          # close: "você não precisa se punir"
-    (SW_AIR, seg_start(I(642.40)), 0.32, 0.22, 0.75),       # frase final
-    (TRAILER, FRACASSOS_T, 0.17, 0.42, 3.6),         # "NÃO SÃO FRACASSOS" chega
+    (DEEP, seg_start(I(236.66)), 0.55, 0.2, 1.4),        # close: "não cumpri a maioria delas"
+    (SW_AIR, seg_start(I(270.72)), 0.32, 0.12, 0.75),    # virada: "e tá tudo bem"
+    (SW_FAST, seg_start(I(335.28)), 0.72, 0.1, 0.8),     # "mas isso não significa"
+    (DEEP, seg_start(I(375.18)), 0.55, 0.2, 1.4),        # close: "não sou a mesma Gabriela"
+    (CHECK, T_NEVE + 0.13, 0.10, 0.85, 0.24),            # check verde de cada item
+    (CHECK, T_RIO + 0.13, 0.10, 0.85, 0.24),
+    (CHECK, T_MIM + 0.13, 0.10, 0.85, 0.24),
+    (DEEP, seg_start(I(535.80)), 0.55, 0.15, 1.4),       # close: "você não precisa se punir"
 ]
 
 # ---------- trechos a partir do 4K, sem filtro de cor ----------
@@ -311,25 +297,25 @@ for n_, (sb, o, d) in enumerate(timeline):
                         "-vf", vf, "-c:v", "libx264", "-preset", "veryfast", "-crf", "6", "-pix_fmt", "yuv420p",
                         "-c:a", "pcm_s16le", "-ar", "48000", "-ac", "2", mez], check=True)
         open(keyf, "w").write(key)
-    k = len(inputs) // 2; inputs += ["-i", mez]
+    k = inputs.count("-i"); inputs += ["-i", mez]
+    ka = inputs.count("-i"); inputs += ["-ss", f"{a:.3f}", "-t", f"{d + 0.05:.3f}", "-i", DN]   # voz sem passarinhos
     fc.append(f"[{k}:v]trim=0:{d:.3f},setpts=PTS-STARTPTS[v{n_}]")
-    fc.append(f"[{k}:a]atrim=0:{d:.3f},asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=stereo,"
+    fc.append(f"[{ka}:a]atrim=0:{d:.3f},asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=stereo,"
               f"apad=whole_dur={d:.3f},afade=t=in:d=0.02,afade=t=out:st={max(d-0.03,0):.3f}:d=0.03[a{n_}]")
     labels.append(f"[v{n_}][a{n_}]")
 n = len(timeline)
 fc.append("".join(labels) + f"concat=n={n}:v=1:a=1[vc][ac]")
-fc.append(f"[vc]tpad=stop_mode=clone:stop_duration={END},subtitles='{OUT}/legendas4.ass':fontsdir={FONTS},"
-          f"fade=t=out:st={TOTAL+END-0.8:.2f}:d=0.8[vout]")
-fc.append(f"[ac]apad=pad_dur={END}[acp]")
+fc.append(f"[vc]subtitles='{OUT}/legendas6.ass':fontsdir={FONTS}[vout]")
+fc.append("[ac]anull[acp]")
 mix = ["[acp]"]
 for j, (path, peak, inner, vol, dur) in enumerate(sfx):
-    idx = len(inputs) // 2; inputs += ["-i", path]
+    idx = inputs.count("-i"); inputs += ["-i", path]
     start = peak - inner; cut = max(-start, 0); ms = int(max(start, 0) * 1000)
     fc.append(f"[{idx}:a]atrim=start={cut:.3f}:duration={dur:.2f},asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=stereo,"
               f"afade=t=out:st={max(dur-cut-0.12,0.05):.2f}:d=0.12,volume={vol},adelay={ms}|{ms}[s{j}]")
     mix.append(f"[s{j}]")
 fc.append("".join(mix) + f"amix=inputs={len(mix)}:normalize=0:duration=first,loudnorm=I=-13:TP=-1.5:LRA=11,"
-          f"afade=t=out:st={TOTAL+END-0.8:.2f}:d=0.8[aout]")
+          f"afade=t=out:st={TOTAL-0.06:.2f}:d=0.06[aout]")
 final = f"{OUT}/metas_{VERSION}.mp4"
 cmd = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", *inputs, "-filter_complex", ";".join(fc),
        "-map", "[vout]", "-map", "[aout]", "-c:v", "libx264", "-preset", "slow", "-crf", "15", "-maxrate", "30M", "-bufsize", "60M",

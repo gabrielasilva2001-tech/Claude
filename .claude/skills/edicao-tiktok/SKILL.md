@@ -81,6 +81,13 @@ Kit aprovado na v12 (regras tiradas dos tutoriais de SFX que ela mandou), em `so
   por ≥0,25 s; piscada é 1 quadro). Trocar por outra tomada em que ela olha pra câmera, aparar o começo/fim, ou tirar a frase.
   Precisa de `pip install mediapipe` + `apt-get install libegl1 libgles2` + modelo face_landmarker.task (storage.googleapis.com).
 - Não repetir a mesma ideia no final: só a última frase de fechamento.
+- **v9 (versão final dela)**: menos poluído — só 3 impactos graves (vol ~0,15–0,2) nas frases mais fortes + 2 whooshes bem baixos (~0,1);
+  sem riser, batida, impacto de trailer. Check do checklist = Mixkit 1120 "Modern click box check" (`sons/kit_pro/check_1120.mp3`).
+  Final seco (corta depois da última palavra, sem congelar/texto). Sem caixinha de correção (só a legenda corrigida).
+- **Música**: ela mesma coloca no app (não gostou da trilha que escolhi). Entregar sem música.
+- **Ruído de fundo (passarinhos)**: `scripts/tirar_ruido.py` com DeepFilterNet3, 2 passadas, aplicado só na voz (efeitos não passam).
+  Modelo: huggingface.co/niobures/DeepFilterNet → models/onnx/DeepFilterNet/DeepFilterNet3.zip (o GitHub oficial está bloqueado);
+  `pip install deepfilternet` + stub de torchaudio (rodar com PYTHONPATH apontando para um torchaudio falso; só precisa de AudioMetaData).
 
 ## O que ela NÃO quer (não repetir)
 
