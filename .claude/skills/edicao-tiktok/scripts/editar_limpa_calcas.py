@@ -430,12 +430,10 @@ if os.environ.get("DRY"): print(f"DRY duração {TOTAL+END:.1f}s, {len(timeline)
 # balanço de branco por clipe: piso branco de cada clipe igualado ao dos clipes de cor certa (6385/6412)
 PISO = json.load(open(f"{OUT}/piso.json"))
 TR, TG, TB = PISO["6412"]
-def wb(f, amt=0.8):   # SÓ clipes azulados (piso B/R > 1.2): iguala ao tom dos normais, sem mudar o brilho
-    r, g, b = PISO[f]
-    if b / r < 1.2: return ""
-    gr = 1 + amt * ((TR / TG) * g / r - 1); gb = 1 + amt * ((TB / TG) * g / b - 1)
-    k = (0.299*r + 0.587*g + 0.114*b) / (0.299*r*gr + 0.587*g + 0.114*b*gb)
-    return f"colorchannelmixer=rr={gr*k:.3f}:gg={k:.3f}:bb={gb*k:.3f},"
+def wb(f):   # TODOS os takes iguais ao 1º clipe de calça (IMG_6385): piso branco igual em cor e brilho
+    r, g, b = PISO[f]; R0, G0, B0 = PISO["6385"]
+    c = lambda x: min(1.6, max(0.75, x))
+    return f"colorchannelmixer=rr={c(R0/r):.3f}:gg={c(G0/g):.3f}:bb={c(B0/b):.3f},"
 # 1) cada corte vira um arquivo (evita estourar a memória com dezenas de trims do mesmo arquivo)
 PCS = f"{OUT}/pecas"; os.makedirs(PCS, exist_ok=True)
 lst = []
