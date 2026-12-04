@@ -1,4 +1,4 @@
-"""Unboxing Hollyland Lark M2 — v3 (adaptado da edição aprovada do tripé).
+"""Unboxing Hollyland Lark M2 — v4 (adaptado da edição aprovada do tripé).
 Gancho: abrindo a caixa + "eu quero chorar" / "eu vou chorar"; depois a história em cortes secos.
 """
 import json, subprocess, os
@@ -68,7 +68,7 @@ for seg in SEGS:
     d = (seg[2] - seg[1]) / seg[3]
     timeline.append((seg, t, d)); t += d
 TOTAL = t
-END = 3.0
+END = 0.0  # sem congelar nem frase: termina na última palavra ("beijo")
 
 def out_time(i, src_t):
     seg, o, d = timeline[i]
@@ -122,8 +122,6 @@ overlays = [
     (seg_start("luta4x"), seg_start("luta4x") + seg_dur("luta4x"), "Label", 540, 470, r"{\frz-3}" + POP + "4x"),
     (seg_start("tipoc") + 0.2, seg_start("tipoc") + seg_dur("tipoc"), "Info", 540, 470, info("USB-C + Lightning")),
     (seg_start("colar") + 0.2, seg_start("colar") + seg_dur("colar"), "Info", 540, 470, info("colar com ímã")),
-    (TOTAL, TOTAL + END, "Title", 540, 300, r"{\fad(0,250)}" + l1),
-    (TOTAL, TOTAL + END, "Title", 540, 400, r"{\fad(0,250)\fs92}" + l2),
 ]
 
 ass = f"""[Script Info]
@@ -181,7 +179,6 @@ sfx = [
     ("hit", CASE_T + 0.02, 0.0, 0.55, "kit"),                   # microfones aparecem
     ("ui", seg_start("tipoc") + 0.2, 0.0, 0.5, "kit"),          # [ USB-C + Lightning ]
     ("ui", seg_start("colar") + 0.2, 0.0, 0.5, "kit"),          # [ colar com ímã ]
-    ("plim", TOTAL + END_TEXT_T0 + 0.45, 0.0, 0.5, "out"),      # REALIZADO chegando
 ]
 
 # ---------- render ----------
@@ -212,7 +209,7 @@ for i, (seg, o, d) in enumerate(timeline):
 n = len(timeline)
 ass_path = f"{OUT}/legendas.ass"
 fc.append("".join(vlabels) + f"concat=n={n}:v=1:a=1[vc][ac]")
-fc.append(f"[vc]tpad=stop_mode=clone:stop_duration={END},{LOOK},subtitles='{ass_path}':fontsdir={FONTS},fade=t=out:st={TOTAL+END-0.8:.2f}:d=0.8[vout]")
+fc.append(f"[vc]tpad=stop_mode=clone:stop_duration={END},{LOOK},subtitles='{ass_path}':fontsdir={FONTS}[vout]")
 fc.append(f"[ac]apad=pad_dur={END}[acp]")
 mix = ["[acp]"]
 for j, (name, peak, inner, vol, where) in enumerate(sfx):
@@ -220,7 +217,7 @@ for j, (name, peak, inner, vol, where) in enumerate(sfx):
     start = peak - inner
     cut = max(-start, 0); ms = int(max(start, 0) * 1000)
     fc.append(f"[{idx}:a]atrim=start={cut:.3f},asetpts=PTS-STARTPTS,aresample=48000,volume={vol},adelay={ms}|{ms},aformat=channel_layouts=stereo[s{j}]"); mix.append(f"[s{j}]")
-fc.append("".join(mix) + f"amix=inputs={len(mix)}:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5:LRA=11,afade=t=out:st={TOTAL+END-0.8:.2f}:d=0.8[aout]")
+fc.append("".join(mix) + f"amix=inputs={len(mix)}:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5:LRA=11,afade=t=out:st={TOTAL-0.15:.2f}:d=0.15[aout]")
 
 if os.environ.get("ONLY_ASS"):
     print(f"duração {TOTAL + END:.1f}s"); raise SystemExit
@@ -228,7 +225,7 @@ cmd = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", *inputs, "-filter_c
        "-map", "[vout]", "-map", "[aout]", "-c:v", "libx264", "-preset", "slow", "-crf", "16", "-maxrate", "25M", "-bufsize", "50M",
        "-profile:v", "high", "-level", "4.2", "-g", str(FPS * 2),
        "-pix_fmt", "yuv420p", "-color_range", "tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-r", str(FPS),
-       "-c:a", "aac", "-b:a", "256k", "-ar", "48000", "-movflags", "+faststart", f"{OUT}/lark_m2_v3.mp4"]
+       "-c:a", "aac", "-b:a", "256k", "-ar", "48000", "-movflags", "+faststart", f"{OUT}/lark_m2_v4.mp4"]
 subprocess.run(cmd, check=True)
 print(f"OK duração {TOTAL + END:.1f}s, {len(caps)} legendas")
 for a, b, ch in caps: print(f"{a:6.2f} {' '.join(c[0] for c in ch)}")

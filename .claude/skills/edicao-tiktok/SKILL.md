@@ -40,10 +40,9 @@ O script `scripts/editar_exemplo_tripe.py` é a edição aprovada completa: **co
 - **Partes longas de ação (montar algo):** acelerar 4x.
 - **Cor:** levemente mais quente e saturada (`eq=contrast=1.06:saturation=1.14`, colorbalance quente).
 - **Quando algo dá errado** ("por que ele não tá me seguindo?"): cena em **preto e branco** + rótulo "ué?".
-- **Fechamento:** congelar no sorriso dela (no meio do quadro!), frase de fechamento no topo com
-  **palavras chegando uma a uma com pulinho** (desfoque→nítido, estica e assenta), 2ª linha maior em rosa,
-  "plim" quando a palavra-chave chega, escurecer até o preto (~3 s no total).
-  Ex. aprovado: "Isso daqui vale / **CADA CENTAVO** ✦". Se ela não falou nada de fechamento, propor uma frase curta.
+- **Fechamento (regra nova, a partir do Lark M2):** **SEM congelar, SEM zoom, SEM frase de fechamento.** Terminar na última
+  palavra que ela fala (ex.: "beijo"), corte seco com micro fade de áudio; no máximo um final natural bacana dela na cena.
+  (Antes: congelava no sorriso com frase "vale CADA CENTAVO ✦" — ela achou ruim, não usar mais.)
 - **Volume:** normalizar para -14 LUFS.
 
 ## Som: SEMPRE segue a imagem (regra mais importante)
@@ -56,7 +55,7 @@ Kit aprovado na v12 (regras tiradas dos tutoriais de SFX que ela mandou), em `so
 - **whoosh** (remotion `whoosh`) → zoom in/out forte entre cortes.
 - **riser** (sintetizado) → tensão antes de algo importante; **hit** (sintetizado) logo depois da revelação ("ELE TÁ ME SEGUINDO").
 - **deu errado** (remotion `record-scratch`, baixo) → início da cena preto e branco.
-- **plim/bling** (sinos sintetizados no script) → joinha, rótulo de destaque, palavra-chave do fechamento.
+- **plim/bling** (sinos sintetizados no script) → joinha, rótulo de destaque.
 - Parte acelerada → **o próprio áudio acelerado** (asetrate 2x + atempo 2 = 4x), só durante a aceleração.
 
 ## O que ela NÃO quer (não repetir)
