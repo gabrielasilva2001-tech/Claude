@@ -199,7 +199,7 @@ for f, a, b in SEGS:
         if e0 - s0 > 0.25: pieces.append((f, s0, e0))
 # veredito precisa ficar ~1 s na tela: se a fala acaba logo, segura a imagem em silêncio (sem respiro)
 MUTE = {}
-for vf, vt in sorted(VERD_SRC):
+for vf, vt in []:   # sem congelar a imagem (ela não gostou)
     idx = [k for k, (f, a, b) in enumerate(pieces) if f == vf and a - 0.3 <= vt <= b]
     if not idx: continue
     k = idx[0]; f, a, b = pieces[k]
@@ -279,6 +279,10 @@ for k, (txt, st) in enumerate(BIG):
     a = at("6380", st); b = at("6380", BIG[k + 1][1]) if k + 1 < len(BIG) else INTRO
     overlays.append((a, b, "Big", 540, 1290, txt))
 
+def vstart(f, wt):   # veredito aparece no começo da frase dele (até 1 s antes da palavra), sem congelar
+    t = at(f, wt)
+    prev_other = max([o + d for seg, o, d, z in timeline if seg[0] != f and o + d <= t + 0.001] or [0])
+    return max(prev_other, t - 1.0)
 # ---------- veredito ----------
 VERD = [  # (arquivo, tempo da palavra, texto)
     ("6385", 24.00, "fica"), ("6388", 25.66, "vai embora"), ("6389", 36.38, "fica|(por enquanto)"),
@@ -292,7 +296,7 @@ VERD = [  # (arquivo, tempo da palavra, texto)
 EXTEND = {("6407", 21.56): ("6407", 26.30)}  # segura até o fim da peça
 sfx = []
 for f, wt, txt in VERD:
-    a = at(f, wt)
+    a = vstart(f, wt)
     b = seg_end_at(*EXTEND[(f, wt)]) if (f, wt) in EXTEND else seg_end_at(f, wt)
     l = txt.split("|")
     body = l[0] if len(l) == 1 else (l[0] + r"\N{\fs58}" + l[1] if l[1].startswith("(") else l[0] + r"\N" + l[1])
@@ -318,7 +322,7 @@ SPARK = [  # (x, y, tamanho, atraso)
 ev = []
 for f, wt, txt in VERD:
     k = "talvez" if txt.startswith("fica ou") else ("ficou" if txt.startswith("fica") else "saiu")
-    ev.append((at(f, wt), k))
+    ev.append((vstart(f, wt), k))
 ev.sort()
 cnt = {"ficou": 0, "saiu": 0, "talvez": 0}
 GRAY = "&HFFFFFF&"

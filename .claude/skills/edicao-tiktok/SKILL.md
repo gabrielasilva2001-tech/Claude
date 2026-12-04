@@ -67,7 +67,8 @@ Cada som precisa de um motivo na tela, no quadro exato. Um som por vez.
   (respiração < p95−19 dB), sem nunca cortar dentro da primeira/última palavra; conferir com transcrição literal.
 - **Aparecer tirando a calça / se trocando**: olhar o último quadro de cada corte e cortar antes.
 - **Veredito no começo da fala** parece contar a peça anterior: colocar o "fica/sai" no FIM da fala da peça.
-  Se a fala acaba logo, CONGELAR o último quadro (~0,85 s, sem som) — deixar o vídeo correr mostra ela já tirando a calça.
+  NUNCA congelar a imagem no meio do vídeo (ela achou que travou). Pra dar tempo de ler, o texto entra até 1 s
+  ANTES da palavra (no começo da frase do veredito), sem invadir a peça anterior. Conferir com `freezedetect`.
 - **Entrega pro celular**: arquivo >100 MB não salva; comprimir em H.264 baixo fica péssimo. Usar HEVC
   (`libx265 -crf 22 -tag:v hvc1`) → mesma qualidade com ~metade do tamanho.
 - **Cor (aprovado, v12 do ep. 1):** TODOS os takes com a mesma cor natural do 1º clipe bom: medir o piso branco
