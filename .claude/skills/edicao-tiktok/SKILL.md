@@ -57,7 +57,9 @@ Scripts de exemplo: `scripts/editar_exemplo_receita.py` (o mais recente, já com
   nome Caveat 70 logo abaixo), uma cor por ingrediente, que carimba com som de "check" na hora em que ela
   fala a quantidade; nome à mão (Caveat) embaixo. **A etiqueta fica na tela, sem encolher**, enquanto ela estiver naquele
   ingrediente; quando sai, vira uma linha da lista no canto superior esquerdo (✓ quantidade + nome), que vai montando a receita.
-- Quantidade na tela é a que **ela usou de verdade** (ex.: falou 20 g mas "passou 2 gramas" → 22 g; confirmar com ela).
+- Quantidade na tela é a que **ela usou de verdade**. Se ela erra/passa do peso, **manter a fala dela** ("passou 2 gramas")
+  e a etiqueta troca 20 g → 22 g carimbando de novo nessa hora (só a final entra na lista).
+- Rótulo de opinião que não acrescenta (ex.: "bem forte!") ela não gostou — rótulo só quando tem graça ou informação.
 
 ## Som: SEMPRE segue a imagem (regra mais importante)
 

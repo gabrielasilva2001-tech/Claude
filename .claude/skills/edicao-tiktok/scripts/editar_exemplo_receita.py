@@ -31,6 +31,7 @@ SEGS = [
     (250.60, 253.00, 1, 1.00, False, "cacau2"),      # e vamos colocar 20
     (253.00, 256.90, 4, 1.12, True, "cacau_acel"),   # despejando, em silêncio (acelerado)
     (257.45, 258.35, 1, 1.00, False, "cacau3"),      # gramas
+    (267.75, 270.85, 1, 1.15, False, "passou"),      # passou um pouquinho. passou 2 gramas. (-> 22 g)
     (276.05, 281.15, 1, 1.12, False, "caro"),        # ai, mas se eu for comprar... mais caro
     (291.15, 293.75, 1, 1.00, False, "pote"),        # não vai ser um pote só de super café
     (297.00, 299.20, 1, 1.20, False, "irrita"),      # então não me irrita aí da sua casa não
@@ -149,8 +150,9 @@ add(TAG_T, T_END, "Round", r"{\an5\pos(%d,%d)\fs112\c%s\shad0%s%s}baratex" % (cx
 LIST_X, LIST_Y0, LIST_DY = 54, 110, 68
 REVEAL_T = at("dias", 596.42)
 ingredients = []
-def card(t0, t1, qty, name, color, rot):
-    k = len(ingredients); ingredients.append(qty)
+def card(t0, t1, qty, name, color, rot, same_slot=False):
+    if not same_slot: ingredients.append(qty)
+    k = len(ingredients) - 1
     ccx, ccy = 660, 300   # menor e mais alto (pedido v5), à direita da lista
     w = max(250, 52 * len(qty) + 100)
     out = r"\fad(0,180)"
@@ -172,12 +174,13 @@ checks = []
 for t0, t1, qty, name, line, color, rot in [
         (at("leite", 156.40), endof("leite2"), "100 g", "leite em pó desnatado", ("100 g", "leite em pó"), PINK, -5),
         (at("cafe", 192.76), endof("cafe_do"), "30 g", "café solúvel", ("30 g", "café solúvel"), BUTTER, 4),
-        (at("cacau2", 251.30), endof("cacau3"), "22 g", "cacau em pó 50%", ("22 g", "cacau 50%"), LATTE, -4),
+        (at("cacau2", 251.30), at("passou", 270.04), "20 g", "cacau em pó 50%", None, LATTE, -4),
+        (at("passou", 270.04), endof("passou"), "22 g", "cacau em pó 50%", ("22 g", "cacau 50%"), LATTE, -4),
         (st("adocante"), endof("adoc8"), "8 g", "adoçante em pó", ("8 g", "adoçante"), MINT, 5),
         (st("bicarb") + 0.1, endof("bicarb2"), "1 pitada", "de bicarbonato", ("1 pitada", "bicarbonato"), LILAC, -4),
         (at("canela", 407.22), endof("canela2"), "opcional", "canela", ("opcional", "canela"), PEACH, 4)]:
-    ly = card(t0, t1, qty, name, color, rot)
-    list_line(t1 - 0.05, ly, line)
+    ly = card(t0, t1, qty, name, color, rot, same_slot=(qty == "22 g"))
+    if line: list_line(t1 - 0.05, ly, line)  # 20 g -> 22 g: troca a etiqueta, entra na lista só a final
     checks.append(t0)
 
 # ---------- rótulos (Caveat creme) e informação (Poppins com colchetes) ----------
@@ -185,7 +188,6 @@ def label(a, b, x, y, rot, txt): add(a, b, "Label", r"{\an5\pos(%d,%d)\frz%d}" %
 def info(a, b, x, y, txt):
     add(a, b, "Info", r"{\an5\pos(%d,%d)}" % (x, y) + POP + r"{\c&HE6B8F7&}[ {\c&HFFFFFF&}" + txt + r" {\c&HE6B8F7&}]")
 label(st("semdo") + 0.9, st("semdo") + du("semdo"), 560, 520, -5, "sem dó!")
-label(st("cafe_do") + 0.3, st("cafe_do") + du("cafe_do"), 790, 820, 6, "bem forte!")
 label(at("irrita", 297.5), st("irrita") + du("irrita"), 560, 500, -6, "não me irrita!")
 info(at("bicarb", 371.95), st("bicarb") + du("bicarb"), 540, 1060, "bi · car · bo · na · to")
 info(at("16g", 551.52), st("16g") + du("16g") + 0.2, 540, 520, "1 scoop = 16 g")
