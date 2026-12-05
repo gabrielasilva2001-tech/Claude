@@ -18,7 +18,6 @@ VERSION = os.environ.get("V", "v1")
 
 # (início, fim, velocidade, zoom, mudo, tag)
 SEGS = [
-    (624.90, 627.30, 1, 1.15, False, "abre"),        # abertura: vai dar pra uns 11, 12 dias esse daqui (com o pote)
     (22.70, 26.20, 1, 1.00, False, "gancho"),        # isso daqui é tudo que você vai precisar...
     (61.55, 65.40, 1, 1.12, False, "vem"),           # então, vem comigo... super café Baratex (tomada sem pausa)
     (122.40, 124.75, 1, 1.00, False, "semdo"),       # hoje não vamos ter dó de ingredientes
@@ -133,7 +132,7 @@ def stamp(cx, cy, rot, delay_ms=0):
             % (cx, cy, rot - 14, d, d + 60, d, d + 170, rot + 1, d + 170, d + 260, rot))
 
 # ---------- título: "meu / supercafé / [baratex]" ----------
-T_END = 2.6  # dura a frase de abertura
+T_END = 3.3  # dura a frase "isso daqui é tudo que você vai precisar..."
 def slam(x, y, d, extra=""):  # bate na tela: vem grande e desfocado, assenta
     return (r"{\pos(%d,%d)\fscx175\fscy175\blur8\alpha&HFF&\t(%d,%d,\alpha&H00&)\t(%d,%d,\fscx92\fscy92\blur0)\t(%d,%d,\fscx100\fscy100)\fad(0,180)%s}"
             % (x, y, d, d + 50, d, d + 150, d + 150, d + 230, extra))
@@ -152,13 +151,13 @@ REVEAL_T = at("dias", 596.42)
 ingredients = []
 def card(t0, t1, qty, name, color, rot):
     k = len(ingredients); ingredients.append(qty)
-    ccx, ccy = 560, 520
-    w = max(330, 70 * len(qty) + 130)
+    ccx, ccy = 660, 300   # menor e mais alto (pedido v5), à direita da lista
+    w = max(250, 52 * len(qty) + 100)
     out = r"\fad(0,180)"
-    add(t0, t1, "Shape", r"{\an5\pos(%d,%d)\c%s\shad6%s%s\p1}%s" % (ccx, ccy, color, stamp(ccx, ccy, rot), out, tag_shape(w, 150)))
-    add(t0, t1, "Shape", r"{\an5\pos(%d,%d)\c%s\shad0%s%s\p1}%s" % (ccx - w // 2 + 40, ccy, COFFEE, stamp(ccx, ccy, rot), out, HOLE), layer=2)
-    add(t0, t1, "Round", r"{\an5\pos(%d,%d)\fs108\c%s\shad0%s%s}%s" % (ccx + 30, ccy, COFFEE, stamp(ccx, ccy, rot), out, qty), layer=2)
-    add(t0 + 0.15, t1, "Label", r"{\an8\pos(%d,%d)\fs88\frz%d\c%s%s}" % (ccx, ccy + 92, rot // 2, CREAM, out) + POP + name)
+    add(t0, t1, "Shape", r"{\an5\pos(%d,%d)\c%s\shad6%s%s\p1}%s" % (ccx, ccy, color, stamp(ccx, ccy, rot), out, tag_shape(w, 112)))
+    add(t0, t1, "Shape", r"{\an5\pos(%d,%d)\c%s\shad0%s%s\p1}%s" % (ccx - w // 2 + 34, ccy, COFFEE, stamp(ccx, ccy, rot), out, r"\fscx80\fscy80" if False else HOLE), layer=2)
+    add(t0, t1, "Round", r"{\an5\pos(%d,%d)\fs82\c%s\shad0%s%s}%s" % (ccx + 24, ccy, COFFEE, stamp(ccx, ccy, rot), out, qty), layer=2)
+    add(t0 + 0.15, t1, "Label", r"{\an8\pos(%d,%d)\fs70\frz%d\c%s%s}" % (ccx, ccy + 66, rot // 2, CREAM, out) + POP + name)
     return LIST_Y0 + k * LIST_DY
 
 def list_line(t_in, ly, line):
@@ -260,7 +259,6 @@ sfx += [
     ("ui", at("bicarb", 371.95), 0.0, 0.5, "kit"),                             # [ bi·car·bo·na·to ]
     ("ui", at("16g", 551.52), 0.0, 0.5, "kit"),                                # [ 1 scoop = 16 g ]
     ("ui", st("agua") + 0.2, 0.0, 0.45, "kit"),                                # [ água ]
-    ("obturador", st("gancho"), 0.05, 0.4, "kit"),                             # abertura -> mesa com tudo
     ("obturador", st("mistura"), 0.05, 0.45, "kit"),                           # troca de etapa: misturar
     ("obturador", st("conta3"), 0.05, 0.45, "kit"),                          # troca de etapa: contagem
     ("riser", REVEAL, 1.4, 0.5, "kit"),                                        # tensão antes do "11–12 dias"

@@ -50,10 +50,11 @@ Scripts de exemplo: `scripts/editar_exemplo_receita.py` (o mais recente, já com
 
 ## Vídeo de receita (Supercafé Baratex — `scripts/editar_exemplo_receita.py`)
 
-- **Abertura com impacto:** começar pelo resultado (ela segurando o pote: "vai dar pra uns 11, 12 dias esse daqui")
-  e só depois a frase de apresentação. Título "capa de Pinterest" que **bate na tela** (entra grande e desfocado, assenta),
+- **Abertura:** a frase de apresentação dela ("isso daqui é tudo que você vai precisar...") e depois o "vem comigo".
+  **Não** abrir com o resultado/cena do final (ela não gostou). Título "capa de Pinterest" que **bate na tela** (entra grande e desfocado, assenta),
   com whoosh no "supercafé" e hit na etiqueta. ("Meu / supercafé / [etiqueta de preço rosa: baratex]").
-- **Ingredientes:** etiqueta de preço pastel (uma cor por ingrediente) que carimba com som de "check" na hora em que ela
+- **Ingredientes:** etiqueta de preço pastel **pequena e no alto** (centro em x 660, y 300; altura 112; gramatura Poppins Black 82;
+  nome Caveat 70 logo abaixo), uma cor por ingrediente, que carimba com som de "check" na hora em que ela
   fala a quantidade; nome à mão (Caveat) embaixo. **A etiqueta fica na tela, sem encolher**, enquanto ela estiver naquele
   ingrediente; quando sai, vira uma linha da lista no canto superior esquerdo (✓ quantidade + nome), que vai montando a receita.
 - Quantidade na tela é a que **ela usou de verdade** (ex.: falou 20 g mas "passou 2 gramas" → 22 g; confirmar com ela).
