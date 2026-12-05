@@ -5,8 +5,10 @@ description: Edita de verdade os vídeos brutos dela para TikTok/Reels (rotina, 
 
 # Edição TikTok/Reels — estilo dela
 
-Estilo construído e aprovado no vídeo "tripé com inteligência artificial" (versão 11 postada; v13 com título e kit de sons novos).
-O script `scripts/editar_exemplo_tripe.py` é a edição aprovada completa: **copie e adapte**, não comece do zero.
+Estilo construído e aprovado no vídeo "tripé com inteligência artificial" (versão 11 postada; v13 com título e kit de sons novos)
+e ajustado no vídeo de receita "Supercafé Baratex" (sem cor, sem final congelado, aceleração só no silêncio).
+Scripts de exemplo: `scripts/editar_exemplo_receita.py` (o mais recente, já com as regras novas) e `scripts/editar_exemplo_tripe.py`.
+**Copie e adapte**, não comece do zero — mas no do tripé tire a cor (LOOK) e o final congelado.
 
 ## Fluxo
 
@@ -17,7 +19,8 @@ O script `scripts/editar_exemplo_tripe.py` é a edição aprovada completa: **co
 3. **Transcrever** com `scripts/transcrever.py` (Whisper `medium`, palavra a palavra; o `small` erra muito).
    O Whisper erra gírias/termos: ex. ela disse "carrinho laranja" e ele ouviu "carro em laranja".
    **Nunca inventar fala**: trecho duvidoso fica sem legenda e eu pergunto pra ela.
-4. **Decupar**: tirar pausas, falas repetidas (mesma frase dita duas vezes → fica uma) e tentativas.
+4. **Decupar**: tirar pausas, falas repetidas e tentativas. **Ela repete as frases de propósito para eu escolher
+   a melhor tomada** (mais fluida, sem pausa no meio, mais energia): usar só uma de cada.
    Ver quadros (folha de contato a 1 fps) para achar o momento exato de gestos (ex.: joinha) e do sorriso final.
 5. **Montar** com o script (SEGS, FIX, overlays, sfx), renderizar, **conferir quadros e volume antes de mandar**.
 
@@ -29,21 +32,31 @@ O script `scripts/editar_exemplo_tripe.py` é a edição aprovada completa: **co
   `artificial` (Playfair Display SemiBold Itálico 110, **amarelo manteiga** `&H8CECF2&`, inclinado -6°, deslocado à direita, como assinatura).
   Entrada suave: cada linha sobe 30 px crescendo 92→100% com fade (0,15 s / 0,45 s / 0,80 s), sai com fade em 3,6 s. **Sem som.**
   Rejeitados: título digitado letra por letra em Montserrat itálico, caixinhas estilo TikTok, marca-texto, manuscrito + palavras pulando.
-- **Legenda da fala (ela ama):** Poppins SemiBold 68, branca com contorno, 2–3 palavras por vez, centro-baixo (MarginV 620).
+- **Legenda da fala (ela ama):** Poppins SemiBold 68, branca com contorno, 2–3 palavras por vez, centro-baixo, **mais para baixo** (MarginV 430; pedido no Supercafé).
   **Dinâmica:** cada bloco entra com pulinho (85%→100%) e a **palavra falada fica amarela e 8% maior**.
   Termina dentro da própria cena.
 - **Rótulos soltos no meio (ela gosta):** Caveat 104 creme, levemente inclinados, curtos e com personalidade:
-  "com IA?!", "tem na vitrine!", "joinha!", "ué?", "ligando", "montando... (4x)".
+  "com IA?!", "tem na vitrine!", "joinha!", "ué?", "ligando", "misturando...". **Nunca escrever "(4x)"/"vezes 4" na tela.**
   Informação técnica em Poppins com colchetes rosa: "[ sensor de rastreamento ]".
 - **Cortes secos + zoom alternado** (1.0 ↔ 1.10–1.20 a cada corte). Tela renova a cada 1–2 s.
-- **Partes longas de ação (montar algo):** acelerar 4x.
-- **Cor:** levemente mais quente e saturada (`eq=contrast=1.06:saturation=1.14`, colorbalance quente).
+- **Partes longas de ação (montar, despejar):** acelerar 4x **só onde ela está em silêncio**
+  (achar com `silencedetect=n=-38dB:d=0.6`). Se ela fala durante a ação, fica em velocidade normal com a fala, ou sai.
+  Contagem em voz alta (ex.: scoops) → cortes rápidos de cada número em velocidade normal + número grande na tela.
+- **Cor: NÃO MEXER.** Nada de filtro/efeito de cor (ela chama de "efeito"). Sai com a cor original do celular.
 - **Quando algo dá errado** ("por que ele não tá me seguindo?"): cena em **preto e branco** + rótulo "ué?".
-- **Fechamento:** congelar no sorriso dela (no meio do quadro!), frase de fechamento no topo com
-  **palavras chegando uma a uma com pulinho** (desfoque→nítido, estica e assenta), 2ª linha maior em rosa,
-  "plim" quando a palavra-chave chega, escurecer até o preto (~3 s no total).
-  Ex. aprovado: "Isso daqui vale / **CADA CENTAVO** ✦". Se ela não falou nada de fechamento, propor uma frase curta.
+- **Fechamento: CORTE SECO depois da última palavra dela** (ex.: "Beijo!"). Sem congelar, sem frase de fechamento,
+  sem escurecer, sem fade de áudio. (Ela pediu para tirar o final congelado de vez: "tô ficando horrível".)
 - **Volume:** normalizar para -14 LUFS.
+
+## Vídeo de receita (Supercafé Baratex — `scripts/editar_exemplo_receita.py`)
+
+- **Abertura com impacto:** começar pelo resultado (ela segurando o pote: "vai dar pra uns 11, 12 dias esse daqui")
+  e só depois a frase de apresentação. Título "capa de Pinterest" que **bate na tela** (entra grande e desfocado, assenta),
+  com whoosh no "supercafé" e hit na etiqueta. ("Meu / supercafé / [etiqueta de preço rosa: baratex]").
+- **Ingredientes:** etiqueta de preço pastel (uma cor por ingrediente) que carimba com som de "check" na hora em que ela
+  fala a quantidade; nome à mão (Caveat) embaixo. **A etiqueta fica na tela, sem encolher**, enquanto ela estiver naquele
+  ingrediente; quando sai, vira uma linha da lista no canto superior esquerdo (✓ quantidade + nome), que vai montando a receita.
+- Quantidade na tela é a que **ela usou de verdade** (ex.: falou 20 g mas "passou 2 gramas" → 22 g; confirmar com ela).
 
 ## Som: SEMPRE segue a imagem (regra mais importante)
 
@@ -55,7 +68,7 @@ Kit aprovado na v12 (regras tiradas dos tutoriais de SFX que ela mandou), em `so
 - **whoosh** (remotion `whoosh`) → zoom in/out forte entre cortes.
 - **riser** (sintetizado) → tensão antes de algo importante; **hit** (sintetizado) logo depois da revelação ("ELE TÁ ME SEGUINDO").
 - **deu errado** (remotion `record-scratch`, baixo) → início da cena preto e branco.
-- **plim/bling** (sinos sintetizados no script) → joinha, rótulo de destaque, palavra-chave do fechamento.
+- **plim/bling** (sinos sintetizados no script) → joinha, rótulo de destaque, rótulo que aparece.
 - Parte acelerada → **o próprio áudio acelerado** (asetrate 2x + atempo 2 = 4x), só durante a aceleração.
 
 ## O que ela NÃO quer (não repetir)
@@ -66,7 +79,9 @@ Kit aprovado na v12 (regras tiradas dos tutoriais de SFX que ela mandou), em `so
 - Som solto sem nada acontecendo na tela; som longo (tipo música inteira) em transição.
 - Título grande ocupando a tela.
 - Repetir "tem na minha vitrine" no final / cartão "Gostou? / me segue".
-- Congelar o final num quadro vazio (sem ela).
+- **Congelar o final / frase de fechamento / escurecer até o preto** — tirar sempre.
+- Filtro ou correção de cor.
+- "(4x)" escrito na tela; acelerar trecho em que ela está falando.
 - Legenda inventada quando a transcrição não tem certeza.
 
 ## Sons dela
