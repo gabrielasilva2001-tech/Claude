@@ -51,14 +51,16 @@ for i,(t,c,s,z) in enumerate(S):
     vf=(f"crop=w=iw/{Z}:h=ih/{Z}:x='min((iw-iw/{Z})/2,0.87*iw-iw/{Z})':y=(ih-ih/{Z})/2,"
         f"scale={size}:flags=lanczos:force_original_aspect_ratio=increase,crop={size},setsar=1,fps={FPS}")
     crf='8' if MODE=='final' else '20'
+    if os.environ.get('SKIPSEG') and os.path.exists(out): continue
     subprocess.run(['ffmpeg','-v','error','-y','-ss',f'{s:.3f}','-i',src,'-frames:v',str(nf),'-an','-vf',vf,
         '-c:v','libx264','-preset','medium' if MODE=='final' else 'veryfast','-crf',crf,'-pix_fmt','yuv420p',
         '-color_range','tv','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709',out],check=True)
 lst=f'{W}/seg_{MODE}/list.txt'
 open(lst,'w').write(''.join(f"file '{p}'\n" for p in parts))
 out=f'{W}/grwm_{MODE}.mp4'
-subprocess.run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',lst,'-i',f'{W}/musica.mov',
-  '-map','0:v','-map','1:a','-vf',('delogo=x=333:y=391:w=24:h=30' if MODE=='final' else 'delogo=x=166:y=195:w=13:h=16'),  # tira o prego
+subprocess.run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',lst,'-i',f'{W}/musica.mov','-framerate',FPS,'-i','/tmp/claude-0/s/506582559237/scratchpad/titulo/t_%04d.png',
+  '-filter_complex',('[0:v]delogo=x=333:y=391:w=24:h=30[b];[b][2:v]overlay=eof_action=pass[v]' if MODE=='final' else '[0:v]delogo=x=166:y=195:w=13:h=16[b];[2:v]scale=540:960[t];[b][t]overlay=eof_action=pass[v]'),
+  '-map','[v]','-map','1:a',  # tira o prego
   '-t',str(END),
   '-c:v','libx264','-profile:v','high','-level','4.2','-crf','16' if MODE=='final' else '22','-maxrate','25M','-bufsize','50M','-g','60',
   '-preset','slow' if MODE=='final' else 'veryfast','-pix_fmt','yuv420p',
