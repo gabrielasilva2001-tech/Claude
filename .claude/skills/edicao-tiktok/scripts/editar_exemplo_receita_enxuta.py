@@ -24,27 +24,26 @@ SEGS = [
     (192.70, 194.95, 1, 1.00, False, "cafe"),        # 30 gramas de café solúvel
     (250.60, 253.00, 1, 1.00, False, "cacau2"),      # e vamos colocar 20
     (257.45, 258.35, 1, 1.00, False, "cacau3"),      # gramas
-    (267.75, 270.85, 1, 1.15, False, "passou"),      # passou um pouquinho. passou 2 gramas. (-> 22 g)
-    (276.05, 281.15, 1, 1.12, False, "caro"),        # ai, mas se eu for comprar... mais caro
+    (269.88, 270.85, 1, 1.15, False, "passou"),      # passou 2 gramas. (-> 22 g)
+    (276.02, 276.49, 1, 1.12, False, "caro"),        # ai, mas
+    (279.30, 281.15, 1, 1.00, False, "caro_b"),      # já vai ficar mais caro com o super café
     (285.50, 290.35, 1, 1.00, False, "receitas"),    # você vai fazer quantas receitas com essa quantidade? (vira e fala no microfone)
     (297.00, 299.20, 1, 1.20, False, "irrita"),      # então não me irrita aí da sua casa não
     (308.65, 309.45, 1, 1.12, False, "adocante"),    # adoçante em pó
     (347.05, 348.70, 1, 1.12, False, "adoc8"),       # 8 gramas de adoçante
     (374.35, 376.95, 1, 1.12, False, "bicarb2"),     # bicarbonato pra quê? pra conserva.
     (406.65, 408.65, 1, 1.00, False, "canela"),      # fica opcional canela
-    (430.90, 431.70, 1, 1.15, False, "colher"),      # colher de pau.
-    (436.15, 437.05, 1, 1.15, False, "uhul"),        # uhul!
     (440.75, 442.15, 1, 1.00, False, "mistura"),     # só misturar tudo. mistura bem.
-    (445.85, 449.00, 1, 1.12, False, "dose"),        # e quantidade que eu tomo? eu tomo um scoop
+    (447.25, 449.00, 1, 1.12, False, "dose"),        # eu tomo um scoop
     (551.45, 552.45, 1, 1.12, False, "16g"),         # 16 gramas
-    (483.60, 491.55, 1, 1.00, False, "agua"),        # quantidade de água que seu coração mandar... pote desse tamanho, isso aqui de água
-    (572.70, 593.60, 4, 1.10, True, "conta"),        # contando os scoops 3..11, acelerado 4x (pedido dela), som acelerado
+    (486.82, 490.35, 1, 1.00, False, "agua"),        # se eu pego um pote desse tamanho, eu coloco isso aqui de água só (mostra o pote)
+    (572.70, 593.60, 6, 1.10, True, "conta"),        # contando os scoops 3..11, acelerado 6x, som acelerado
     (596.30, 597.38, 1, 1.15, False, "dias"),        # 11, 12 dias esse aqui
     (679.00, 679.95, 1, 1.00, False, "beijo"),       # beijo! -> corte seco
 ]
 IDX = {s[5]: i for i, s in enumerate(SEGS)}
 
-FIX = {62.32: "Vem", 308.72: "Adoçante"}  # (tempo da palavra) -> texto
+FIX = {62.32: "Vem", 308.72: "Adoçante", 486.84: "Se"}  # (tempo da palavra) -> texto
 FIX_TEXT = {"está": "tá", "para": "pra"}
 
 words = [w for s in json.load(open(f"{S}/audio/IMG_7486.m.json")) for w in s["words"]]
@@ -301,7 +300,7 @@ for i, (seg, o, d) in enumerate(timeline):
     fc.append(f"[{k}:v]trim=0:{L:.3f},setpts=(PTS-STARTPTS)/{sp},fps={FPS}[v{i}]")
     if mute:
         fc.append(f"[{k}:a]atrim=0:{L:.3f},asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=stereo,"
-                  f"asetrate=96000,aresample=48000,atempo=2.0,volume=0.5,atrim=0:{d:.3f},apad=whole_dur={d:.3f},"
+                  f"asetrate=96000,aresample=48000,atempo={sp/2:.3f},volume=0.5,atrim=0:{d:.3f},apad=whole_dur={d:.3f},"
                   f"afade=t=in:d=0.08,afade=t=out:st={max(d-0.1,0):.3f}:d=0.1[a{i}]")
     else:
         fc.append(f"[{k}:a]atrim=0:{L:.3f},asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=stereo,"
