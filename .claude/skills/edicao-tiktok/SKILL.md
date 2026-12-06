@@ -81,6 +81,11 @@ Scripts de exemplo: `scripts/editar_exemplo_receita.py` (o mais recente, já com
   e a etiqueta troca 20 g → 22 g carimbando de novo nessa hora (só a final entra na lista).
 - Rótulo de opinião que não acrescenta (ex.: "bem forte!", "sem dó!") ela não gostou — rótulo só quando tem graça ou informação.
 
+- **Versão enxuta (Reels de teste, ~50–55 s)** — `scripts/editar_exemplo_receita_enxuta.py`: mesma edição, tirando falas
+  de apoio (explicações extras, comentários, 2ª frase do mesmo assunto, metade dos números da contagem). Mantém título,
+  todos os ingredientes com etiqueta/lista, as partes que ela pediu explicitamente (microfone, "não me irrita", "passou 2 gramas"),
+  a revelação "11–12 dias" e o "Beijo!".
+
 ## Som: SEMPRE segue a imagem (regra mais importante)
 
 Cada som precisa de um motivo na tela, no quadro exato. Um som por vez.
