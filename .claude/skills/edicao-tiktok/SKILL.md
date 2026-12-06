@@ -46,7 +46,8 @@ Scripts de exemplo: `scripts/editar_exemplo_receita.py` (o mais recente, já com
   `adeclip,volume=-6dB,acompressor` só naquele trecho, para ficar no nível das outras falas.
 - **Partes de ação sem fala (despejar, olhar a balança para ver a gramatura): TIRAR.** Em vídeo de receita ela quer
   **só as partes em que está falando**. (Acelerar 4x só se ela pedir, e só onde está em silêncio.)
-  Contagem em voz alta (ex.: scoops) → cortes rápidos de cada número em velocidade normal + número grande na tela.
+  Contagem em voz alta (ex.: scoops) → **acelerar 4x o trecho inteiro** (com o som acelerado, que ela pediu) e o número
+  grande na tela trocando no instante de cada número falado; clique baixo em cada número. Sem "(4x)" escrito.
 - **Cor: NÃO MEXER.** Nada de filtro/efeito de cor (ela chama de "efeito"). Sai com a cor original do celular.
 - **Quando algo dá errado** ("por que ele não tá me seguindo?"): cena em **preto e branco** + rótulo "ué?".
 - **Fechamento: CORTE SECO depois da última palavra dela** (ex.: "Beijo!"). Sem congelar, sem frase de fechamento,
@@ -82,7 +83,7 @@ Scripts de exemplo: `scripts/editar_exemplo_receita.py` (o mais recente, já com
 - Rótulo de opinião que não acrescenta (ex.: "bem forte!", "sem dó!") ela não gostou — rótulo só quando tem graça ou informação.
 
 - **Versão enxuta (Reels de teste, ~50–55 s)** — `scripts/editar_exemplo_receita_enxuta.py`: mesma edição, tirando falas
-  de apoio (explicações extras, comentários, 2ª frase do mesmo assunto, metade dos números da contagem). Mantém título,
+  de apoio (explicações extras, comentários, 2ª frase do mesmo assunto; contagem acelerada). Mantém título,
   todos os ingredientes com etiqueta/lista, as partes que ela pediu explicitamente (microfone, "não me irrita", "passou 2 gramas"),
   a revelação "11–12 dias" e o "Beijo!".
 

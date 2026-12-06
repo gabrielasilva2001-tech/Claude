@@ -38,11 +38,7 @@ SEGS = [
     (445.85, 449.00, 1, 1.12, False, "dose"),        # e quantidade que eu tomo? eu tomo um scoop
     (551.45, 552.45, 1, 1.12, False, "16g"),         # 16 gramas
     (483.60, 491.55, 1, 1.00, False, "agua"),        # quantidade de água que seu coração mandar... pote desse tamanho, isso aqui de água
-    (572.86, 573.68, 1, 1.0, False, "conta3"),
-    (576.88, 577.70, 1, 1.0, False, "conta5"),
-    (581.10, 582.00, 1, 1.0, False, "conta7"),
-    (585.50, 586.40, 1, 1.0, False, "conta9"),
-    (592.56, 593.46, 1, 1.0, False, "conta11"),
+    (572.70, 593.60, 4, 1.10, True, "conta"),        # contando os scoops 3..11, acelerado 4x (pedido dela), som acelerado
     (596.30, 597.38, 1, 1.15, False, "dias"),        # 11, 12 dias esse aqui
     (679.00, 679.95, 1, 1.00, False, "beijo"),       # beijo! -> corte seco
 ]
@@ -206,12 +202,12 @@ def info(a, b, x, y, txt):
 label(at("irrita", 297.5), st("irrita") + du("irrita"), 720, 600, -6, "não me irrita!")
 info(at("16g", 551.52), st("16g") + du("16g") + 0.2, 540, 1060, "1 scoop = 16 g")
 # contador de scoops: cada número no instante em que ela fala
-COUNT = [(3, "conta3"), (5, "conta5"), (7, "conta7"), (9, "conta9"), (11, "conta11")]  # versão enxuta: um número sim, um não
-for k, (n, tg) in enumerate(COUNT):
-    a = st(tg) + 0.1
-    b = endof(tg)
-    add(a, b, "Count", r"{\an5\pos(760,430)\fscx60\fscy60\t(0,90,\fscx110\fscy110)\t(90,160,\fscx100\fscy100)}%d" % n)
-cstart, cend = st("conta3"), endof("conta11")
+COUNT = [(3, 573.04), (4, 575.08), (5, 577.06), (6, 578.68), (7, 581.28), (8, 583.24), (9, 585.68), (10, 588.80), (11, 592.74)]
+for k, (n, srct) in enumerate(COUNT):
+    a = at("conta", srct)
+    b = at("conta", COUNT[k + 1][1]) if k + 1 < len(COUNT) else endof("conta")
+    add(a, b, "Count", r"{\an5\pos(760,430)\fscx60\fscy60\t(0,70,\fscx110\fscy110)\t(70,130,\fscx100\fscy100)}%d" % n)
+cstart, cend = st("conta"), endof("conta")
 add(cstart, cend, "Label", r"{\an5\pos(760,590)\fs80\frz-3\fad(150,0)}contando os scoops...")
 REVEAL = REVEAL_T
 add(REVEAL, endof("dias") + 0.6 if False else endof("dias"), "Round", r"{\an5\pos(540,500)\fs150\c%s\frz-4}" % PINK + POP + r"11–12 dias")
@@ -272,14 +268,14 @@ sfx += [
     ("plim", at("irrita", 297.5), 0.0, 0.35, "out"),                           # "não me irrita!"
     ("ui", at("16g", 551.52), 0.0, 0.5, "kit"),                                # [ 1 scoop = 16 g ]
     ("obturador", st("mistura"), 0.05, 0.45, "kit"),                           # troca de etapa: misturar
-    ("obturador", st("conta3"), 0.05, 0.45, "kit"),                          # troca de etapa: contagem
+    ("obturador", st("conta"), 0.05, 0.45, "kit"),                          # troca de etapa: contagem
     ("riser", REVEAL, 1.4, 0.5, "kit"),                                        # tensão antes do "11–12 dias"
     ("hit", REVEAL + 0.02, 0.0, 0.55, "kit"),                                  # revelação
     ("whoosh", 0.12, 0.05, 0.5, "kit"),                                       # "supercafé" bate na tela
     ("hit", TAG_T + 0.17, 0.0, 0.5, "kit"),                                    # etiqueta "baratex" carimba
 ]
-for n, tg in COUNT:                                                            # cada número do contador
-    sfx.append(("clique", st(tg) + 0.1, 0.0, 0.3, "kit"))
+for n, srct in COUNT:                                                          # cada número do contador
+    sfx.append(("clique", at("conta", srct), 0.0, 0.25, "kit"))
 
 if PREVIEW:
     print(f"duração {TOTAL:.1f}s + {END}s")
