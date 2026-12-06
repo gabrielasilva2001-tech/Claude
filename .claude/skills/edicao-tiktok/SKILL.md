@@ -66,7 +66,9 @@ Scripts de exemplo: `scripts/editar_exemplo_receita.py` (o mais recente, já com
   ingrediente; quando sai, vira uma linha da lista no canto superior esquerdo (✓ quantidade + nome), que vai montando a receita.
 - **Conferir se a palavra está mesmo no áudio** antes de usar o tempo do Whisper: ele inventou um "Bicarbonato." num trecho
   quase mudo (RMS -37 dB) e a fala de verdade estava 5 s antes. Medir com `astats` quando a palavra é importante.
-- Momentos dela falando **direto no microfone/câmera** (inclinando para perto) são para entrar, mesmo sendo uma 2ª tomada da frase.
+- Momentos dela falando **direto no microfone** (vira para o lado e fala perto) entram. Quando a descrição dela for vaga,
+  pedir uma **gravação de tela do trecho** (ela grava o bruto tocando no celular) e casar pela transcrição — não chutar.
+- Muletas do começo da frase ("Então, vem comigo") podem sair: começar no "Vem comigo..." (ajustar a maiúscula na legenda).
 - Quando ela mostra a medida com a mão/um pote ("um pote desse tamanho, isso aqui de água"), usar **a fala e o gesto dela**,
   sem inventar número (nada de "50 ml" na tela).
 - Momentos com objeto na mão que ela comenta (voltar com a colher de pau, "uhul!") entram — dão vida.

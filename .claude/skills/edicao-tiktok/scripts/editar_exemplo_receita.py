@@ -19,19 +19,20 @@ VERSION = os.environ.get("V", "v1")
 # (início, fim, velocidade, zoom, mudo, tag)
 SEGS = [
     (22.70, 26.20, 1, 1.00, False, "gancho"),        # isso daqui é tudo que você vai precisar...
-    (61.55, 65.40, 1, 1.12, False, "vem"),           # então, vem comigo... super café Baratex (tomada sem pausa)
+    (62.24, 65.40, 1, 1.12, False, "vem"),           # vem comigo... super café Baratex (sem o "então")
     (122.40, 124.75, 1, 1.00, False, "semdo"),       # hoje não vamos ter dó de ingredientes
     (142.95, 146.30, 1, 1.12, False, "leite_info"),  # leite em pó, de preferência desnatado...
     (155.45, 158.80, 1, 1.00, False, "leite"),       # vamos colocar 100 gramas de leite em pó
     (167.10, 170.45, 1, 1.12, False, "leite2"),      # mas esse até que tem bastante proteína (despejando)
     (192.70, 194.95, 1, 1.00, False, "cafe"),        # 30 gramas de café solúvel
     (200.45, 204.25, 1, 1.00, False, "cafe_do"),     # não precisa ter dó de café não...
+    (247.40, 250.45, 1, 1.12, False, "cacau"),       # cacau em pó, vou usar esse aqui, 50%
     (250.60, 253.00, 1, 1.00, False, "cacau2"),      # e vamos colocar 20
     (257.45, 258.35, 1, 1.00, False, "cacau3"),      # gramas
     (267.75, 270.85, 1, 1.15, False, "passou"),      # passou um pouquinho. passou 2 gramas. (-> 22 g)
     (276.05, 281.15, 1, 1.12, False, "caro"),        # ai, mas se eu for comprar... mais caro
-    (291.15, 293.75, 1, 1.00, False, "pote"),        # não vai ser um pote só de super café
-    (293.75, 295.55, 1, 1.00, False, "microfone"),   # então não me irrita aí da sua casa (falando direto no microfone)
+    (285.50, 290.35, 1, 1.00, False, "receitas"),    # você vai fazer quantas receitas com essa quantidade? (vira e fala no microfone)
+    (291.15, 293.75, 1, 1.15, False, "pote"),        # não vai ser um pote só de super café
     (297.00, 299.20, 1, 1.20, False, "irrita"),      # então não me irrita aí da sua casa não
     (305.85, 306.45, 1, 1.00, False, "acucar"),      # açúcar,
     (308.65, 309.45, 1, 1.12, False, "adocante"),    # adoçante em pó
@@ -66,7 +67,7 @@ SEGS = [
 ]
 IDX = {s[5]: i for i, s in enumerate(SEGS)}
 
-FIX = {}  # (tempo da palavra) -> texto
+FIX = {62.32: "Vem"}  # (tempo da palavra) -> texto
 FIX_TEXT = {"está": "tá", "para": "pra"}
 
 words = [w for s in json.load(open(f"{S}/audio/IMG_7486.m.json")) for w in s["words"]]
