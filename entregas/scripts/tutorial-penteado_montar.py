@@ -4,21 +4,10 @@ W='/tmp/claude-0/s/506582559237/scratchpad/grwm'; MODE=sys.argv[1]
 TIT='/tmp/claude-0/s/506582559237/scratchpad/titulo_tut'
 FPS='30000/1001'; FR=30000/1001
 # (clip, inicio, fim, velocidade, zoom)   zoom 1.16 = quadro inteiro (sem tapete); 1.6 = mais perto do cabelo
-S=[('IMG_7497',163.5,167.0,1,1.16),   # gancho: resultado de costas + titulo
-   ('IMG_7495',3,55,10,1.6),          # escova e divide
-   ('IMG_7495',58,78,6,1.6),          # separa a parte de cima
-   ('IMG_7495',84,120,6,1.6),         # prende o rabo alto
-   ('IMG_7495',124,145.5,6,1.6),        # produto
-   ('IMG_7495',175,192,6,1.6),
-   ('IMG_7495',198,206,8,1.6),        # elasticos (pula quando ela sai do quadro)
-   ('IMG_7495',211,265,10,1.6),
-   ('IMG_7495',274,284,8,1.6),
-   ('IMG_7495',295,313,8,1.6),
-   ('IMG_7495',323,334,6,1.6),        # pente
-   ('IMG_7497',0,28,6,1.6),           # trancinha 1
-   ('IMG_7497',62,134,9,1.6),         # trancinha 2
-   ('IMG_7497',134,146,4,1.6),        # finaliza
-   ('IMG_7497',149.0,154.0,1,1.16)]   # resultado
+# v2: sem acelerar e sem titulo -- so cortes de 1,8 s nos movimentos (penteando, prendendo, trancando)
+import json as _j
+SEL=_j.load(open('/tmp/claude-0/s/506582559237/scratchpad/sel.json'))
+S=[('IMG_7497',163.5,166.0,1,1.16)]+[(c,t,t+1.8,1,1.6) for c,t in SEL]+[('IMG_7497',149.0,154.0,1,1.16)]
 # tira os quadros em que ela sai do quadro ou chega perto demais (camiseta preta some do meio do quadro)
 import json
 DARK=json.load(open('/tmp/claude-0/s/506582559237/scratchpad/dark.json'))
@@ -37,7 +26,7 @@ def limpa(c,a,b,k,Z):
             s0=None
         i+=1
     return out
-S=[x for seg in S for x in limpa(*seg)]
+
 print(len(S),'trechos')
 os.makedirs(f'{W}/tut_{MODE}',exist_ok=True); parts=[]; t=0.0
 for i,(c,a,b,k,Z) in enumerate(S):
@@ -54,9 +43,8 @@ for i,(c,a,b,k,Z) in enumerate(S):
         '-color_range','tv','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709',out],check=True)
 lst=f'{W}/tut_{MODE}/list.txt'; open(lst,'w').write(''.join(f"file '{p}'\n" for p in parts))
 out=f'{W}/tutorial_{MODE}.mp4'
-ov='[0:v][1:v]overlay=eof_action=pass[v]' if MODE=='final' else '[1:v]scale=540:960[t];[0:v][t]overlay=eof_action=pass[v]'
-subprocess.run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',lst,'-framerate',FPS,'-i',f'{TIT}/t_%04d.png',
-  '-f','lavfi','-i','anullsrc=r=48000:cl=stereo','-filter_complex',ov,'-map','[v]','-map','2:a','-t',f'{t:.3f}',
+ov='[0:v]null[v]'
+subprocess.run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',lst,'-f','lavfi','-i','anullsrc=r=48000:cl=stereo','-filter_complex',ov,'-map','[v]','-map','1:a','-t',f'{t:.3f}',
   '-c:v','libx264','-profile:v','high','-level','4.2','-crf','16' if MODE=='final' else '22','-maxrate','25M','-bufsize','50M','-g','60',
   '-preset','slow' if MODE=='final' else 'veryfast','-pix_fmt','yuv420p',
   '-color_range','tv','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709',
