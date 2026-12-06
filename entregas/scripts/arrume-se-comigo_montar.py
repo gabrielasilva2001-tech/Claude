@@ -10,10 +10,10 @@ S=[
  (0.00,'IMG_7491',14.30,1.00),   # liga pra mim
  (g(5),'IMG_7491',36.337,1.00),  # me diz se eu to afim
  (g(9),'IMG_7491',71.03,1.00),   # eu nunca digo nao (roupa na mao)
- (g(13),'IMG_7491',41.0,1.0),
- (g(14),'IMG_7491',26.5,1.12),
+ (g(13),'IMG_7491',26.5,1.0),
+ (g(14),'IMG_7491',41.0,1.12),
  (g(15),'IMG_7491',94.0,1.0),
- (g(16),'IMG_7491',98.0,1.12),
+ (g(16),'IMG_7491',62.3,1.12),
  (g(17),'IMG_7491',136.80,1.0),  # roupao cai
  (g(19),'IMG_7492',3,1.12),
  (g(20),'IMG_7492',5,1.0),
@@ -47,16 +47,16 @@ S=[
  (g(48),'IMG_7499',46,1.0),
  (g(49),'IMG_7499',52,1.12),
  (g(50),'IMG_7501',31,1.0),
- (g(51),'IMG_7493',87.5,1.12),
- (g(52),'IMG_7493',91,1.0),
- (g(53),'IMG_7493',95,1.12),
- (g(54),'IMG_7493',99,1.0),
- (g(55),'IMG_7493',101.5,1.12),
- (g(56),'IMG_7493',93.5,1.0),
- (g(57),'IMG_7501',51,1.12),
- (g(58),'IMG_7501',54,1.0),
- (g(59),'IMG_7494',4,1.12),
- (g(60),'IMG_7501',64,1.0),
+ (g(51),'IMG_7493',90.5,1.12),
+ (g(52),'IMG_7493',91.5,1.0),
+ (g(53),'IMG_7493',93.0,1.12),
+ (g(54),'IMG_7493',94.0,1.0),
+ (g(55),'IMG_7493',95.5,1.12),
+ (g(56),'IMG_7493',97.0,1.0),
+ (g(57),'IMG_7493',98.5,1.12),
+ (g(58),'IMG_7493',99.5,1.0),
+ (g(59),'IMG_7493',105.5,1.12),
+ (g(60),'IMG_7493',106.5,1.0),
  (g(61),'IMG_7501',41.75,1.00),  # biquinho final
 ]
 FPS='30000/1001'
@@ -71,7 +71,7 @@ for i,(t,c,s,z) in enumerate(S):
         src=f'{W}/px/{c}.mp4'; size='540:960'
     else:
         src=f'{W}/dl/brutos/{c}.mov'; size='1080:1920'
-    Z=1.16 if z<1.05 else z+0.16   # zoom minimo p/ tirar o tapete da direita
+    Z=1.16   # zoom fixo, so o minimo p/ tirar o tapete da direita (sem zoom alternado)
     vf=(f"crop=w=iw/{Z}:h=ih/{Z}:x='min((iw-iw/{Z})/2,0.87*iw-iw/{Z})':y=(ih-ih/{Z})/2,"
         f"scale={size}:flags=lanczos:force_original_aspect_ratio=increase,crop={size},setsar=1,fps={FPS}")
     crf='8' if MODE=='final' else '20'
