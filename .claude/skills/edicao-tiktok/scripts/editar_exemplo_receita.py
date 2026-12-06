@@ -26,7 +26,6 @@ SEGS = [
     (167.10, 170.45, 1, 1.12, False, "leite2"),      # mas esse até que tem bastante proteína (despejando)
     (192.70, 194.95, 1, 1.00, False, "cafe"),        # 30 gramas de café solúvel
     (200.45, 204.25, 1, 1.00, False, "cafe_do"),     # não precisa ter dó de café não...
-    (247.40, 250.45, 1, 1.12, False, "cacau"),       # cacau em pó, vou usar esse aqui, 50%
     (250.60, 253.00, 1, 1.00, False, "cacau2"),      # e vamos colocar 20
     (257.45, 258.35, 1, 1.00, False, "cacau3"),      # gramas
     (267.75, 270.85, 1, 1.15, False, "passou"),      # passou um pouquinho. passou 2 gramas. (-> 22 g)
@@ -42,11 +41,15 @@ SEGS = [
     (371.85, 373.15, 1, 1.00, False, "bicarb_medo"), # eu sempre tenho medo de errar essa palavra
     (374.35, 379.70, 1, 1.12, False, "bicarb2"),     # bicarbonato pra quê? pra conserva...
     (406.65, 408.65, 1, 1.00, False, "canela"),      # fica opcional canela
+    (426.50, 427.80, 1, 1.00, False, "colher_usar"), # e vamos usar ela (volta com a colher)
+    (430.90, 431.70, 1, 1.15, False, "colher"),      # colher de pau.
+    (434.28, 435.10, 1, 1.00, False, "mexer"),       # pra mexer.
+    (436.15, 437.05, 1, 1.15, False, "uhul"),        # uhul!
     (440.75, 443.65, 1, 1.00, False, "mistura"),     # só misturar tudo. mistura bem.
     (445.85, 449.00, 1, 1.12, False, "dose"),        # e quantidade que eu tomo? eu tomo um scoop
     (548.50, 549.80, 1, 1.00, False, "scoop"),       # quanto que dá um scoop?
     (551.45, 552.45, 1, 1.12, False, "16g"),         # 16 gramas
-    (483.60, 485.75, 1, 1.00, False, "agua"),        # quantidade de água que seu coração mandar
+    (483.60, 491.55, 1, 1.00, False, "agua"),        # quantidade de água que seu coração mandar... pote desse tamanho, isso aqui de água
     (572.86, 573.68, 1, 1.0, False, "conta3"),
     (574.90, 575.72, 1, 1.12, False, "conta4"),
     (576.88, 577.70, 1, 1.0, False, "conta5"),
@@ -177,14 +180,14 @@ add(TAG_T, T_END, "Shape", r"{\an5\pos(%d,%d)\c%s\shad0%s%s\p1}%s" % (cx - tw //
 add(TAG_T, T_END, "Round", r"{\an5\pos(%d,%d)\fs90\c%s\shad0%s%s}baratex" % (cx + 32, cy - 2, COFFEE, stamp(cx, cy, -8), fade), layer=2)
 
 # ---------- cartões de ingrediente -> lista no canto ----------
-LIST_X, LIST_Y0, LIST_DY = 54, 110, 68
+LIST_X, LIST_Y0, LIST_DY = 54, 270, 66  # abaixo da área do topo do TikTok
 REVEAL_T = at("dias", 596.42)
 ingredients = []
 def card(t0, t1, qty, name, color, rot, same_slot=False):
     if not same_slot: ingredients.append(qty)
     k = len(ingredients) - 1
-    ccx, ccy = 660, 300   # menor e mais alto (pedido v5), à direita da lista
-    w = max(250, 52 * len(qty) + 100)
+    ccx, ccy = 745, 310   # pequena, alto (fora do topo do TikTok), à direita da lista
+    w = max(240, 44 * len(qty) + 96)
     out = r"\fad(0,180)"
     add(t0, t1, "Shape", r"{\an5\pos(%d,%d)\c%s\shad6%s%s\p1}%s" % (ccx, ccy, color, stamp(ccx, ccy, rot), out, tag_shape(w, 112)))
     add(t0, t1, "Shape", r"{\an5\pos(%d,%d)\c%s\shad0%s%s\p1}%s" % (ccx - w // 2 + 34, ccy, COFFEE, stamp(ccx, ccy, rot), out, r"\fscx80\fscy80" if False else HOLE), layer=2)
@@ -216,18 +219,17 @@ for t0, t1, qty, name, line, color, rot in [
 def label(a, b, x, y, rot, txt): add(a, b, "Label", r"{\an5\pos(%d,%d)\frz%d}" % (x, y, rot) + POP + txt)
 def info(a, b, x, y, txt):
     add(a, b, "Info", r"{\an5\pos(%d,%d)}" % (x, y) + POP + r"{\c&HE6B8F7&}[ {\c&HFFFFFF&}" + txt + r" {\c&HE6B8F7&}]")
-label(at("irrita", 297.5), st("irrita") + du("irrita"), 560, 500, -6, "não me irrita!")
+label(at("irrita", 297.5), st("irrita") + du("irrita"), 720, 600, -6, "não me irrita!")
 info(st("bicarb_medo"), endof("bicarb_medo"), 540, 1060, "bi · car · bo · na · to")
-info(at("16g", 551.52), st("16g") + du("16g") + 0.2, 540, 520, "1 scoop = 16 g")
-info(st("agua") + 0.2, st("agua") + du("agua"), 540, 520, "água: uns 50 ml")
+info(at("16g", 551.52), st("16g") + du("16g") + 0.2, 540, 1060, "1 scoop = 16 g")
 # contador de scoops: cada número no instante em que ela fala
 COUNT = [(3, "conta3"), (4, "conta4"), (5, "conta5"), (6, "conta6"), (7, "conta7"), (8, "conta8"), (9, "conta9"), (10, "conta10"), (11, "conta11")]
 for k, (n, tg) in enumerate(COUNT):
     a = st(tg) + 0.1
     b = endof(tg)
-    add(a, b, "Count", r"{\an5\pos(540,470)\fscx60\fscy60\t(0,90,\fscx110\fscy110)\t(90,160,\fscx100\fscy100)}%d" % n)
+    add(a, b, "Count", r"{\an5\pos(760,430)\fscx60\fscy60\t(0,90,\fscx110\fscy110)\t(90,160,\fscx100\fscy100)}%d" % n)
 cstart, cend = st("conta3"), endof("conta11")
-add(cstart, cend, "Label", r"{\an5\pos(540,640)\frz-3\fad(150,0)}contando os scoops...")
+add(cstart, cend, "Label", r"{\an5\pos(760,590)\fs80\frz-3\fad(150,0)}contando os scoops...")
 REVEAL = REVEAL_T
 add(REVEAL, endof("dias") + 0.6 if False else endof("dias"), "Round", r"{\an5\pos(540,500)\fs150\c%s\frz-4}" % PINK + POP + r"11–12 dias")
 
@@ -287,7 +289,6 @@ sfx += [
     ("plim", at("irrita", 297.5), 0.0, 0.35, "out"),                           # "não me irrita!"
     ("ui", st("bicarb_medo"), 0.0, 0.5, "kit"),                             # [ bi·car·bo·na·to ]
     ("ui", at("16g", 551.52), 0.0, 0.5, "kit"),                                # [ 1 scoop = 16 g ]
-    ("ui", st("agua") + 0.2, 0.0, 0.45, "kit"),                                # [ água ]
     ("obturador", st("mistura"), 0.05, 0.45, "kit"),                           # troca de etapa: misturar
     ("obturador", st("conta3"), 0.05, 0.45, "kit"),                          # troca de etapa: contagem
     ("riser", REVEAL, 1.4, 0.5, "kit"),                                        # tensão antes do "11–12 dias"

@@ -59,13 +59,18 @@ Scripts de exemplo: `scripts/editar_exemplo_receita.py` (o mais recente, já com
   **Não** abrir com o resultado/cena do final (ela não gostou). Título "capa de Pinterest" que **bate na tela** (entra grande e desfocado, assenta),
   com whoosh no "supercafé" e hit na etiqueta. ("Meu / supercafé / [etiqueta de preço rosa: baratex]").
   Palavra da etiqueta **menor e centralizada no corpo da etiqueta** (sem contar a ponta): etiqueta 420x130, texto 90 em cx+32.
-- **Ingredientes:** etiqueta de preço pastel **pequena e no alto** (centro em x 660, y 300; altura 112; gramatura Poppins Black 82;
+- **Nada importante nos ~250 px de cima**: o "Seguindo / Para você" do TikTok cobre. Lista da receita começa em y 270.
+- **Ingredientes:** etiqueta de preço pastel **pequena e no alto** (centro em x 745, y 310, à direita da lista; altura 112; gramatura Poppins Black 82;
   nome Caveat 70 logo abaixo), uma cor por ingrediente, que carimba com som de "check" na hora em que ela
   fala a quantidade; nome à mão (Caveat) embaixo. **A etiqueta fica na tela, sem encolher**, enquanto ela estiver naquele
   ingrediente; quando sai, vira uma linha da lista no canto superior esquerdo (✓ quantidade + nome), que vai montando a receita.
 - **Conferir se a palavra está mesmo no áudio** antes de usar o tempo do Whisper: ele inventou um "Bicarbonato." num trecho
   quase mudo (RMS -37 dB) e a fala de verdade estava 5 s antes. Medir com `astats` quando a palavra é importante.
 - Momentos dela falando **direto no microfone/câmera** (inclinando para perto) são para entrar, mesmo sendo uma 2ª tomada da frase.
+- Quando ela mostra a medida com a mão/um pote ("um pote desse tamanho, isso aqui de água"), usar **a fala e o gesto dela**,
+  sem inventar número (nada de "50 ml" na tela).
+- Momentos com objeto na mão que ela comenta (voltar com a colher de pau, "uhul!") entram — dão vida.
+- Começar cada ingrediente **quando ela já está falando a quantidade**; tirar o "vou ver quanto é / esse aqui".
 - Comentário pessoal que não ajuda a receita (ex.: "tenho alergia a canela") sai; fica só a informação ("fica opcional canela").
 - Quantidade na tela é a que **ela usou de verdade**. Se ela erra/passa do peso, **manter a fala dela** ("passou 2 gramas")
   e a etiqueta troca 20 g → 22 g carimbando de novo nessa hora (só a final entra na lista).
