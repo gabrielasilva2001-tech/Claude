@@ -44,8 +44,8 @@ Scripts de exemplo: `scripts/editar_exemplo_receita.py` (o mais recente, já com
   Ver `tighten()` em `scripts/editar_exemplo_receita.py`. Conferir que nenhuma palavra da legenda sumiu.
 - **Fala estourada (muito perto do microfone):** medir o pico de cada trecho (`astats`); o que bate 0 dB leva
   `adeclip,volume=-6dB,acompressor` só naquele trecho, para ficar no nível das outras falas.
-- **Partes longas de ação (montar, despejar):** acelerar 4x **só onde ela está em silêncio**
-  (achar com `silencedetect=n=-38dB:d=0.6`). Se ela fala durante a ação, fica em velocidade normal com a fala, ou sai.
+- **Partes de ação sem fala (despejar, olhar a balança para ver a gramatura): TIRAR.** Em vídeo de receita ela quer
+  **só as partes em que está falando**. (Acelerar 4x só se ela pedir, e só onde está em silêncio.)
   Contagem em voz alta (ex.: scoops) → cortes rápidos de cada número em velocidade normal + número grande na tela.
 - **Cor: NÃO MEXER.** Nada de filtro/efeito de cor (ela chama de "efeito"). Sai com a cor original do celular.
 - **Quando algo dá errado** ("por que ele não tá me seguindo?"): cena em **preto e branco** + rótulo "ué?".
@@ -63,6 +63,10 @@ Scripts de exemplo: `scripts/editar_exemplo_receita.py` (o mais recente, já com
   nome Caveat 70 logo abaixo), uma cor por ingrediente, que carimba com som de "check" na hora em que ela
   fala a quantidade; nome à mão (Caveat) embaixo. **A etiqueta fica na tela, sem encolher**, enquanto ela estiver naquele
   ingrediente; quando sai, vira uma linha da lista no canto superior esquerdo (✓ quantidade + nome), que vai montando a receita.
+- **Conferir se a palavra está mesmo no áudio** antes de usar o tempo do Whisper: ele inventou um "Bicarbonato." num trecho
+  quase mudo (RMS -37 dB) e a fala de verdade estava 5 s antes. Medir com `astats` quando a palavra é importante.
+- Momentos dela falando **direto no microfone/câmera** (inclinando para perto) são para entrar, mesmo sendo uma 2ª tomada da frase.
+- Comentário pessoal que não ajuda a receita (ex.: "tenho alergia a canela") sai; fica só a informação ("fica opcional canela").
 - Quantidade na tela é a que **ela usou de verdade**. Se ela erra/passa do peso, **manter a fala dela** ("passou 2 gramas")
   e a etiqueta troca 20 g → 22 g carimbando de novo nessa hora (só a final entra na lista).
 - Rótulo de opinião que não acrescenta (ex.: "bem forte!", "sem dó!") ela não gostou — rótulo só quando tem graça ou informação.

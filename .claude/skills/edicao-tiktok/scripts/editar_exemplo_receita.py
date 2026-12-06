@@ -25,24 +25,23 @@ SEGS = [
     (155.45, 158.80, 1, 1.00, False, "leite"),       # vamos colocar 100 gramas de leite em pó
     (167.10, 170.45, 1, 1.12, False, "leite2"),      # mas esse até que tem bastante proteína (despejando)
     (192.70, 194.95, 1, 1.00, False, "cafe"),        # 30 gramas de café solúvel
-    (195.00, 200.40, 4, 1.12, True, "cafe_acel"),    # despejando, em silêncio (acelerado)
     (200.45, 204.25, 1, 1.00, False, "cafe_do"),     # não precisa ter dó de café não...
     (247.40, 250.45, 1, 1.12, False, "cacau"),       # cacau em pó, vou usar esse aqui, 50%
     (250.60, 253.00, 1, 1.00, False, "cacau2"),      # e vamos colocar 20
-    (253.00, 256.90, 4, 1.12, True, "cacau_acel"),   # despejando, em silêncio (acelerado)
     (257.45, 258.35, 1, 1.00, False, "cacau3"),      # gramas
     (267.75, 270.85, 1, 1.15, False, "passou"),      # passou um pouquinho. passou 2 gramas. (-> 22 g)
     (276.05, 281.15, 1, 1.12, False, "caro"),        # ai, mas se eu for comprar... mais caro
     (291.15, 293.75, 1, 1.00, False, "pote"),        # não vai ser um pote só de super café
+    (293.75, 295.55, 1, 1.00, False, "microfone"),   # então não me irrita aí da sua casa (falando direto no microfone)
     (297.00, 299.20, 1, 1.20, False, "irrita"),      # então não me irrita aí da sua casa não
     (305.85, 306.45, 1, 1.00, False, "acucar"),      # açúcar,
     (308.65, 309.45, 1, 1.12, False, "adocante"),    # adoçante em pó
-    (338.70, 343.50, 4, 1.00, True, "adoc_acel"),    # colocando, em silêncio (acelerado)
     (347.05, 348.70, 1, 1.12, False, "adoc8"),       # 8 gramas de adoçante
-    (371.00, 373.15, 1, 1.00, False, "bicarb"),      # bicarbonato. eu sempre tenho medo de errar...
+    (365.70, 366.40, 1, 1.00, False, "bicarb"),      # bicarbonato.
+    (368.45, 369.62, 1, 1.12, False, "bicarb_ai"),   # ai, o bicarbonato...
+    (371.85, 373.15, 1, 1.00, False, "bicarb_medo"), # eu sempre tenho medo de errar essa palavra
     (374.35, 379.70, 1, 1.12, False, "bicarb2"),     # bicarbonato pra quê? pra conserva...
     (406.65, 408.65, 1, 1.00, False, "canela"),      # fica opcional canela
-    (409.90, 410.85, 1, 1.12, False, "canela2"),     # tenho alergia a canela
     (440.75, 443.65, 1, 1.00, False, "mistura"),     # só misturar tudo. mistura bem.
     (445.85, 449.00, 1, 1.12, False, "dose"),        # e quantidade que eu tomo? eu tomo um scoop
     (548.50, 549.80, 1, 1.00, False, "scoop"),       # quanto que dá um scoop?
@@ -208,7 +207,7 @@ for t0, t1, qty, name, line, color, rot in [
         (at("passou", 270.04), endof("passou"), "22 g", "cacau em pó 50%", ("22 g", "cacau 50%"), LATTE, -4),
         (st("adocante"), endof("adoc8"), "8 g", "adoçante em pó", ("8 g", "adoçante"), MINT, 5),
         (st("bicarb") + 0.1, endof("bicarb2"), "1 pitada", "de bicarbonato", ("1 pitada", "bicarbonato"), LILAC, -4),
-        (at("canela", 407.22), endof("canela2"), "opcional", "canela", ("opcional", "canela"), PEACH, 4)]:
+        (at("canela", 407.22), endof("canela"), "opcional", "canela", ("opcional", "canela"), PEACH, 4)]:
     ly = card(t0, t1, qty, name, color, rot, same_slot=(qty == "22 g"))
     if line: list_line(t1 - 0.05, ly, line)  # 20 g -> 22 g: troca a etiqueta, entra na lista só a final
     checks.append(t0)
@@ -218,7 +217,7 @@ def label(a, b, x, y, rot, txt): add(a, b, "Label", r"{\an5\pos(%d,%d)\frz%d}" %
 def info(a, b, x, y, txt):
     add(a, b, "Info", r"{\an5\pos(%d,%d)}" % (x, y) + POP + r"{\c&HE6B8F7&}[ {\c&HFFFFFF&}" + txt + r" {\c&HE6B8F7&}]")
 label(at("irrita", 297.5), st("irrita") + du("irrita"), 560, 500, -6, "não me irrita!")
-info(at("bicarb", 371.95), st("bicarb") + du("bicarb"), 540, 1060, "bi · car · bo · na · to")
+info(st("bicarb_medo"), endof("bicarb_medo"), 540, 1060, "bi · car · bo · na · to")
 info(at("16g", 551.52), st("16g") + du("16g") + 0.2, 540, 520, "1 scoop = 16 g")
 info(st("agua") + 0.2, st("agua") + du("agua"), 540, 520, "água: uns 50 ml")
 # contador de scoops: cada número no instante em que ela fala
@@ -286,7 +285,7 @@ sfx += [
     ("whoosh", st("semdo"), 0.05, 0.5, "kit"),                                 # zoom in
     ("whoosh", st("irrita"), 0.05, 0.55, "kit"),                               # zoom forte
     ("plim", at("irrita", 297.5), 0.0, 0.35, "out"),                           # "não me irrita!"
-    ("ui", at("bicarb", 371.95), 0.0, 0.5, "kit"),                             # [ bi·car·bo·na·to ]
+    ("ui", st("bicarb_medo"), 0.0, 0.5, "kit"),                             # [ bi·car·bo·na·to ]
     ("ui", at("16g", 551.52), 0.0, 0.5, "kit"),                                # [ 1 scoop = 16 g ]
     ("ui", st("agua") + 0.2, 0.0, 0.45, "kit"),                                # [ água ]
     ("obturador", st("mistura"), 0.05, 0.45, "kit"),                           # troca de etapa: misturar
