@@ -74,29 +74,60 @@ def ts(t):
     h = int(t // 3600); m = int(t % 3600 // 60); s = t % 60
     return f"{h}:{m:02d}:{s:05.2f}"
 
-# ---------- timeline ----------
+# ---------- cortes mais rápidos: cada fala é quebrada nas pausas (> 0,28 s) e vira jump cuts ----------
+GAP, PRE, POS = 0.28, 0.07, 0.10
+SIL = [tuple(map(float, l.split())) for l in open(f"{S}/silencios.txt")]  # silencedetect -35 dB, >= 0,22 s
+def tighten(seg):
+    a, b, sp, z, mute, tag = seg
+    if mute or tag.startswith("conta") or tag == "beijo":
+        return [seg]
+    # pausas reais dentro do trecho (silêncio) viram corte; deixa 0,06 s de respiro de cada lado
+    cuts = [(max(s0, a), min(s1, b)) for s0, s1 in SIL if s1 > a + 0.05 and s0 < b - 0.05]
+    pieces, cur = [], a
+    for s0, s1 in cuts:
+        if s0 - cur > 0.12: pieces.append((cur, s0 + 0.08))
+        cur = max(cur, s1 - 0.09)
+    if b - cur > 0.12: pieces.append((cur, b))
+    pieces = [(round(x, 2), round(y, 2)) for x, y in pieces if y - x >= 0.2] or [(a, b)]
+    alt = 1.0 if z > 1.0 else 1.12
+    return [(x, y, sp, z if j % 2 == 0 else alt, False, tag if j == 0 else f"{tag}~{j}") for j, (x, y) in enumerate(pieces)]
+CUTS = [c for seg in SEGS for c in tighten(seg)]
+
 timeline = []
 t = 0.0
-for seg in SEGS:
+for seg in CUTS:
     d = (seg[1] - seg[0]) / seg[2]
     timeline.append((seg, t, d)); t += d
 TOTAL = t
 END = 0.0  # sem congelar no final: corte seco depois da última palavra
 
-def st(tag): return timeline[IDX[tag]][1]
-def du(tag): return timeline[IDX[tag]][2]
+FAM = {}
+for i, (seg, o, d) in enumerate(timeline): FAM.setdefault(seg[5].split("~")[0], []).append(i)
+def st(tag): return timeline[FAM[tag][0]][1]
+def endof(tag):
+    seg, o, d = timeline[FAM[tag][-1]]; return o + d
+def du(tag): return endof(tag) - st(tag)
 def out_time(i, src_t):
     seg, o, d = timeline[i]
     return o + (src_t - seg[0]) / seg[2]
-def at(tag, src_t): return out_time(IDX[tag], src_t)
+def at(tag, src_t):
+    ids = FAM[tag]
+    for i in ids:  # o corte que contém esse instante (ou o próximo, se caiu numa pausa cortada)
+        seg = timeline[i][0]
+        if src_t < seg[1]: return out_time(i, max(src_t, seg[0]))
+    return endof(tag)
 
 # ---------- legendas das falas ----------
 caps, seg_end = [], []
+USED = set()
+ORIG = {sg[5]: (sg[0], sg[1]) for sg in SEGS}
 for i, (seg, o, d) in enumerate(timeline):
     a, b, sp, z, mute, tag = seg
     if mute or tag.startswith("conta"): continue  # contagem: o número já aparece grande
     chunk = []
-    for w in [w for w in words if a - 0.05 <= w["start"] < b - 0.05]:
+    oa, ob = ORIG[tag.split("~")[0]]
+    for w in [w for w in words if max(a - 0.6, oa - 0.05) <= w["start"] < min(b - 0.05, ob - 0.05) and id(w) not in USED]:
+        USED.add(id(w))
         txt = FIX.get(round(w["start"], 2), w["word"].strip())
         txt = FIX_TEXT.get(txt, txt)
         if not txt: continue
@@ -139,12 +170,12 @@ def slam(x, y, d, extra=""):  # bate na tela: vem grande e desfocado, assenta
             % (x, y, d, d + 50, d, d + 150, d + 150, d + 230, extra))
 add(0.0, T_END, "Serif", slam(330, 200, 0, r"\fs96\frz5\c" + BUTTER) + "meu")
 add(0.0, T_END, "Round", slam(540, 320, 120, r"\fs178\c" + LATTE) + "supercafé")
-cx, cy, tw, th = 610, 495, 500, 150
+cx, cy, tw, th = 600, 495, 420, 130
 TAG_T = 0.42
 fade = r"\fad(0,180)"
-add(TAG_T, T_END, "Shape", r"{\an5\pos(%d,%d)\c%s\shad6%s%s\p1}%s" % (cx, cy, PINK, stamp(cx, cy, -8), fade, tag_shape(tw, th)))
-add(TAG_T, T_END, "Shape", r"{\an5\pos(%d,%d)\c%s\shad0%s%s\p1}%s" % (cx - 212, cy, COFFEE, stamp(cx, cy, -8), fade, HOLE), layer=2)
-add(TAG_T, T_END, "Round", r"{\an5\pos(%d,%d)\fs112\c%s\shad0%s%s}baratex" % (cx + 30, cy - 4, COFFEE, stamp(cx, cy, -8), fade), layer=2)
+add(TAG_T, T_END, "Shape", r"{\an5\pos(%d,%d)\c%s\shad6%s%s\p1}%s" % (cx, cy, PINK, stamp(cx, cy, -8), fade, tag_shape(tw, th)))  # largura 420: o corpo da etiqueta (sem a ponta) fica centrado em cx+32
+add(TAG_T, T_END, "Shape", r"{\an5\pos(%d,%d)\c%s\shad0%s%s\p1}%s" % (cx - tw // 2 + 36, cy, COFFEE, stamp(cx, cy, -8), fade, HOLE), layer=2)
+add(TAG_T, T_END, "Round", r"{\an5\pos(%d,%d)\fs90\c%s\shad0%s%s}baratex" % (cx + 32, cy - 2, COFFEE, stamp(cx, cy, -8), fade), layer=2)
 
 # ---------- cartões de ingrediente -> lista no canto ----------
 LIST_X, LIST_Y0, LIST_DY = 54, 110, 68
@@ -169,7 +200,6 @@ def list_line(t_in, ly, line):
     add(t_in, REVEAL_T, "List", r"{\an7\pos(%d,%d)\fad(120,250)\fscx80\fscy80\t(0,140,\fscx100\fscy100)}{\c%s}%s {\c&HFFFFFF&}%s"
         % (LIST_X + 50, ly, BUTTER, q, n))
 
-def endof(tag): return st(tag) + du(tag)
 checks = []
 for t0, t1, qty, name, line, color, rot in [
         (at("leite", 156.40), endof("leite2"), "100 g", "leite em pó desnatado", ("100 g", "leite em pó"), PINK, -5),
@@ -187,7 +217,6 @@ for t0, t1, qty, name, line, color, rot in [
 def label(a, b, x, y, rot, txt): add(a, b, "Label", r"{\an5\pos(%d,%d)\frz%d}" % (x, y, rot) + POP + txt)
 def info(a, b, x, y, txt):
     add(a, b, "Info", r"{\an5\pos(%d,%d)}" % (x, y) + POP + r"{\c&HE6B8F7&}[ {\c&HFFFFFF&}" + txt + r" {\c&HE6B8F7&}]")
-label(st("semdo") + 0.9, st("semdo") + du("semdo"), 560, 520, -5, "sem dó!")
 label(at("irrita", 297.5), st("irrita") + du("irrita"), 560, 500, -6, "não me irrita!")
 info(at("bicarb", 371.95), st("bicarb") + du("bicarb"), 540, 1060, "bi · car · bo · na · to")
 info(at("16g", 551.52), st("16g") + du("16g") + 0.2, 540, 520, "1 scoop = 16 g")
@@ -255,7 +284,6 @@ sfx = []  # (nome, pico na timeline, pico dentro do som, volume, pasta)
 for c in checks: sfx.append(("check", c + 0.05, 0.0, 0.45, "out"))           # cartão carimba -> check
 sfx += [
     ("whoosh", st("semdo"), 0.05, 0.5, "kit"),                                 # zoom in
-    ("bling", st("semdo") + 0.9, 0.0, 0.4, "out"),                             # "sem dó!"
     ("whoosh", st("irrita"), 0.05, 0.55, "kit"),                               # zoom forte
     ("plim", at("irrita", 297.5), 0.0, 0.35, "out"),                           # "não me irrita!"
     ("ui", at("bicarb", 371.95), 0.0, 0.5, "kit"),                             # [ bi·car·bo·na·to ]
@@ -277,6 +305,9 @@ if PREVIEW:
     sys.exit(0)
 
 # ---------- render ----------
+# fala muito perto do microfone (estoura): recupera o pico cortado e abaixa para o nível das outras falas
+FIXAUDIO = {"pote": "adeclip,volume=-6dB,acompressor=threshold=0.25:ratio=3:attack=5:release=80,",
+            "irrita": "volume=-3dB,"}
 inputs, fc, vlabels = [], [], []
 MEZ = f"{OUT}/trechos"; os.makedirs(MEZ, exist_ok=True)
 for i, (seg, o, d) in enumerate(timeline):
@@ -296,7 +327,7 @@ for i, (seg, o, d) in enumerate(timeline):
                   f"afade=t=in:d=0.08,afade=t=out:st={max(d-0.1,0):.3f}:d=0.1[a{i}]")
     else:
         fc.append(f"[{k}:a]atrim=0:{L:.3f},asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=stereo,"
-                  f"afade=t=in:d=0.02,afade=t=out:st={max(d-0.03,0):.3f}:d=0.03[a{i}]")
+                  f"{FIXAUDIO.get(tag.split('~')[0], '')}afade=t=in:d=0.02,afade=t=out:st={max(d-0.03,0):.3f}:d=0.03[a{i}]")
     vlabels.append(f"[v{i}][a{i}]")
 n = len(timeline)
 ass_path = f"{OUT}/legendas.ass"

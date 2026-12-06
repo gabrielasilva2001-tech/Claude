@@ -39,6 +39,11 @@ Scripts de exemplo: `scripts/editar_exemplo_receita.py` (o mais recente, já com
   "com IA?!", "tem na vitrine!", "joinha!", "ué?", "ligando", "misturando...". **Nunca escrever "(4x)"/"vezes 4" na tela.**
   Informação técnica em Poppins com colchetes rosa: "[ sensor de rastreamento ]".
 - **Cortes secos + zoom alternado** (1.0 ↔ 1.10–1.20 a cada corte). Tela renova a cada 1–2 s.
+  **Cortes rápidos (ela pediu, prende mais):** cortar toda pausa real dentro da fala — `silencedetect=n=-35dB:d=0.22`
+  no áudio, deixando ~0,08 s de respiro (não usar só os tempos do Whisper: ele gruda as palavras e esconde as pausas).
+  Ver `tighten()` em `scripts/editar_exemplo_receita.py`. Conferir que nenhuma palavra da legenda sumiu.
+- **Fala estourada (muito perto do microfone):** medir o pico de cada trecho (`astats`); o que bate 0 dB leva
+  `adeclip,volume=-6dB,acompressor` só naquele trecho, para ficar no nível das outras falas.
 - **Partes longas de ação (montar, despejar):** acelerar 4x **só onde ela está em silêncio**
   (achar com `silencedetect=n=-38dB:d=0.6`). Se ela fala durante a ação, fica em velocidade normal com a fala, ou sai.
   Contagem em voz alta (ex.: scoops) → cortes rápidos de cada número em velocidade normal + número grande na tela.
@@ -53,13 +58,14 @@ Scripts de exemplo: `scripts/editar_exemplo_receita.py` (o mais recente, já com
 - **Abertura:** a frase de apresentação dela ("isso daqui é tudo que você vai precisar...") e depois o "vem comigo".
   **Não** abrir com o resultado/cena do final (ela não gostou). Título "capa de Pinterest" que **bate na tela** (entra grande e desfocado, assenta),
   com whoosh no "supercafé" e hit na etiqueta. ("Meu / supercafé / [etiqueta de preço rosa: baratex]").
+  Palavra da etiqueta **menor e centralizada no corpo da etiqueta** (sem contar a ponta): etiqueta 420x130, texto 90 em cx+32.
 - **Ingredientes:** etiqueta de preço pastel **pequena e no alto** (centro em x 660, y 300; altura 112; gramatura Poppins Black 82;
   nome Caveat 70 logo abaixo), uma cor por ingrediente, que carimba com som de "check" na hora em que ela
   fala a quantidade; nome à mão (Caveat) embaixo. **A etiqueta fica na tela, sem encolher**, enquanto ela estiver naquele
   ingrediente; quando sai, vira uma linha da lista no canto superior esquerdo (✓ quantidade + nome), que vai montando a receita.
 - Quantidade na tela é a que **ela usou de verdade**. Se ela erra/passa do peso, **manter a fala dela** ("passou 2 gramas")
   e a etiqueta troca 20 g → 22 g carimbando de novo nessa hora (só a final entra na lista).
-- Rótulo de opinião que não acrescenta (ex.: "bem forte!") ela não gostou — rótulo só quando tem graça ou informação.
+- Rótulo de opinião que não acrescenta (ex.: "bem forte!", "sem dó!") ela não gostou — rótulo só quando tem graça ou informação.
 
 ## Som: SEMPRE segue a imagem (regra mais importante)
 
