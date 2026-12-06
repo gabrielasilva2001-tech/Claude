@@ -6,8 +6,10 @@ FPS='30000/1001'; FR=30000/1001
 # (clip, inicio, fim, velocidade, zoom)   zoom 1.16 = quadro inteiro (sem tapete); 1.6 = mais perto do cabelo
 # v2: sem acelerar e sem titulo -- so cortes de 1,8 s nos movimentos (penteando, prendendo, trancando)
 import json as _j
-SEL=_j.load(open('/tmp/claude-0/s/506582559237/scratchpad/sel.json'))
-S=[('IMG_7497',163.5,166.0,1,1.16)]+[(c,t,t+1.8,1,1.6) for c,t in SEL]+[('IMG_7497',149.0,154.0,1,1.16)]
+C=_j.load(open('/tmp/claude-0/s/506582559237/scratchpad/cand.json'))
+C=[x for x in C if x[1]!=84.0]
+S=[('IMG_7497',144.0,150.0,1,1.16)]+[(c,t,t+min(L,2.2),1,1.6) for c,t,L in C]+[('IMG_7497',164.5,168.5,1,1.16)]
+LEG=os.environ.get('LEG')
 # tira os quadros em que ela sai do quadro ou chega perto demais (camiseta preta some do meio do quadro)
 import json
 DARK=json.load(open('/tmp/claude-0/s/506582559237/scratchpad/dark.json'))
@@ -38,13 +40,14 @@ for i,(c,a,b,k,Z) in enumerate(S):
     else: xo=f"(iw-iw/{Z})/2"; yo="ih*0.11"
     vf=(f"{nail}setpts=(PTS-STARTPTS)/{k},crop=w=iw/{Z}:h=ih/{Z}:x='{xo}':y='{yo}',"
         f"scale={size}:flags=lanczos,setsar=1,fps={FPS}")
+    if os.environ.get('SKIPSEG') and os.path.exists(out): continue
     subprocess.run(['ffmpeg','-v','error','-y','-ss',f'{a:.3f}','-t',f'{b-a+1:.3f}','-i',src,'-frames:v',str(nf),'-an','-vf',vf,
         '-c:v','libx264','-preset','medium' if MODE=='final' else 'veryfast','-crf','8' if MODE=='final' else '20','-pix_fmt','yuv420p',
         '-color_range','tv','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709',out],check=True)
 lst=f'{W}/tut_{MODE}/list.txt'; open(lst,'w').write(''.join(f"file '{p}'\n" for p in parts))
-out=f'{W}/tutorial_{MODE}.mp4'
-ov='[0:v]null[v]'
-subprocess.run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',lst,'-f','lavfi','-i','anullsrc=r=48000:cl=stereo','-filter_complex',ov,'-map','[v]','-map','1:a','-t',f'{t:.3f}',
+out=f'{W}/tutorial_{MODE}'+('_leg' if LEG else '')+'.mp4'
+ov='[0:v][2:v]overlay=eof_action=pass[v]' if LEG else '[0:v]null[v]'
+subprocess.run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',lst,'-f','lavfi','-i','anullsrc=r=48000:cl=stereo']+(['-framerate',FPS,'-i',LEG+'/t_%04d.png'] if LEG else [])+['-filter_complex',ov,'-map','[v]','-map','1:a','-t',f'{t:.3f}',
   '-c:v','libx264','-profile:v','high','-level','4.2','-crf','16' if MODE=='final' else '22','-maxrate','25M','-bufsize','50M','-g','60',
   '-preset','slow' if MODE=='final' else 'veryfast','-pix_fmt','yuv420p',
   '-color_range','tv','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709',
