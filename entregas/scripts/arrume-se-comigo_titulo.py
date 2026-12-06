@@ -1,9 +1,12 @@
 # Titulo "GRWM CORRIDA" estilo template CapCut: letras amarelo-manteiga pulando uma a uma + estrelas
-import math, random, os
+import math, random, os, sys
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
-OUT='/tmp/claude-0/s/506582559237/scratchpad/titulo'
+OUT=sys.argv[1] if len(sys.argv)>1 else '/tmp/claude-0/s/506582559237/scratchpad/titulo'
+T1=sys.argv[2] if len(sys.argv)>2 else 'GRWM'
+T2=sys.argv[3] if len(sys.argv)>3 else 'CORRIDA'
+os.makedirs(OUT,exist_ok=True)
 FONT='/usr/share/fonts/opentype/inter/InterDisplay-Black.otf'
-W,H=1080,1920; FR=30000/1001; DUR=2.337   # some no corte da batida g5
+W,H=1080,1920; FR=30000/1001; DUR=float(sys.argv[4]) if len(sys.argv)>4 else 2.337   # some no corte da batida g5
 YEL=(255,246,181,255); SH=(60,40,15,150)
 random.seed(7)
 def ease_back(x):
@@ -27,8 +30,12 @@ def layout(word,size,cx,cy,arc,rot0):
         L.append(dict(ch=c,x=x+ws[i]/2,y=cy+arc*(u*u*4-1)*(-1 if arc<0 else 1)+u*rot0,size=size,rot=random.uniform(-4,4)))
         x+=ws[i]
     return L
-L1=layout('GRWM',250,565,330,0,-34)     # GRWM sobe levemente para a direita
-L2=layout('CORRIDA',228,540,525,0,44)   # CORRIDA desce levemente
+def fit(w,sz):
+    f=ImageFont.truetype(FONT,sz)
+    while sum(f.getlength(c)*0.94 for c in w)>930: sz-=4; f=ImageFont.truetype(FONT,sz)
+    return sz
+L1=layout(T1,fit(T1,250),565,330,0,-34)     # GRWM sobe levemente para a direita
+L2=layout(T2,fit(T2,228),540,525,0,44)   # CORRIDA desce levemente
 # ordem de entrada alternando as linhas, como no template
 order=[];a=list(L1);b=list(L2)
 while a or b:
