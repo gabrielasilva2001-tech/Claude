@@ -51,6 +51,9 @@ Scripts de exemplo: `scripts/editar_exemplo_receita.py` (o mais recente, já com
 - **Quando algo dá errado** ("por que ele não tá me seguindo?"): cena em **preto e branco** + rótulo "ué?".
 - **Fechamento: CORTE SECO depois da última palavra dela** (ex.: "Beijo!"). Sem congelar, sem frase de fechamento,
   sem escurecer, sem fade de áudio. (Ela pediu para tirar o final congelado de vez: "tô ficando horrível".)
+  A última palavra tem que estar **inteira**: o Whisper erra o tempo de palavra curta solta (marcou "Beijo" 0,5 s atrasado
+  e o corte comeu o "bei-"). Achar início/fim pelo volume a cada 100 ms (`asetnsamples=1600,astats=reset=1`)
+  e conferir transcrevendo o último segundo do vídeo pronto.
 - **Volume:** normalizar para -14 LUFS.
 
 ## Vídeo de receita (Supercafé Baratex — `scripts/editar_exemplo_receita.py`)

@@ -63,7 +63,7 @@ SEGS = [
     (596.30, 597.38, 1, 1.15, False, "dias"),        # 11, 12 dias esse aqui
     (629.35, 632.65, 1, 1.00, False, "terco"),       # viu? que não acabou nem com um terço das coisas
     (665.80, 670.35, 1, 1.12, False, "gostoso"),     # e de coração mesmo... controlar as quantidades
-    (679.30, 680.05, 1, 1.00, False, "beijo"),       # beijo! -> corte seco
+    (679.00, 679.95, 1, 1.00, False, "beijo"),       # beijo! -> corte seco
 ]
 IDX = {s[5]: i for i, s in enumerate(SEGS)}
 
@@ -71,6 +71,8 @@ FIX = {62.32: "Vem"}  # (tempo da palavra) -> texto
 FIX_TEXT = {"está": "tá", "para": "pra"}
 
 words = [w for s in json.load(open(f"{S}/audio/IMG_7486.m.json")) for w in s["words"]]
+for w in words:  # o Whisper marcou o "Beijo!" atrasado; no áudio ele vai de 679,10 a 679,45
+    if round(w["start"], 2) == 679.58: w["start"], w["end"] = 679.10, 679.50
 
 def ts(t):
     t = max(t, 0)
