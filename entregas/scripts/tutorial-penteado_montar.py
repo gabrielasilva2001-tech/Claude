@@ -7,7 +7,7 @@ FPS='30000/1001'; FR=30000/1001
 # v2: sem acelerar e sem titulo -- so cortes de 1,8 s nos movimentos (penteando, prendendo, trancando)
 import json as _j
 C=_j.load(open('/tmp/claude-0/s/506582559237/scratchpad/cand2.json'))   # v7: um corte por momento
-S=[('IMG_7497',164.6,168.9,1,1.6)]+[(x[0],x[1],x[1]+x[2],1,1.6) for x in C]+[('IMG_7497',147.0,150.0,1,1.16)]
+S=[('IMG_7497',164.6,167.5,1,1.6)]+[(x[0],x[1],x[1]+x[2],1,1.6) for x in C]+[('IMG_7497',147.0,150.0,1,1.16)]
 LEG=os.environ.get('LEG')
 # tira os quadros em que ela sai do quadro ou chega perto demais (camiseta preta some do meio do quadro)
 import json
